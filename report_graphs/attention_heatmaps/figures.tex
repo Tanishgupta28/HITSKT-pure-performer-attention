@@ -1,0 +1,21 @@
+% Requires \usepackage{graphicx}. Include only files actually generated.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{report_graphs/junyi_hitskt_attention_heatmap.png}
+  \caption{Verified Junyi HiTSKT Action Encoder attention, averaged across heads, for 15 completed historical interactions. Rows are queries and columns are keys; the causal upper triangle is zero.}
+  \label{fig:junyi-attention}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{report_graphs/ednet_kt1_hitskt_attention_heatmap.png}
+  \caption{Verified EdNet-KT1 HiTSKT Action Encoder attention, averaged across heads, for 15 completed historical interactions. Rows are queries and columns are keys; the causal upper triangle is zero.}
+  \label{fig:ednet_kt1-attention}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{report_graphs/hitskt_attention_heatmaps_available_datasets.png}
+  \caption{Representative HiTSKT Action Encoder attention for the verified datasets, averaged across heads on a common [0,1] scale. Each panel depicts 15 chronological completed historical interactions. These student case studies do not establish population differences.}
+  \label{fig:hitskt-attention-comparison}
+\end{figure}

@@ -1,0 +1,953 @@
+{
+  "attention_checks": {
+    "action_encoder.layers.0.attention": {
+      "all_finite_nonnegative": true,
+      "batch_shape": [
+        15,
+        2,
+        441,
+        64
+      ],
+      "clamped_valid_rows": 0,
+      "future_max_weight": 0.0,
+      "normalization_max_abs_error": 4.76837158203125e-07,
+      "output_max_abs_error": 1.0728836059570312e-06,
+      "padding_max_weight": 0.0,
+      "pre_output_max_abs_error": 5.960464477539062e-07
+    },
+    "correct_padding_encoder.layers.0.attention": {
+      "all_finite_nonnegative": true,
+      "batch_shape": [
+        1,
+        2,
+        134,
+        64
+      ],
+      "clamped_valid_rows": 0,
+      "future_max_weight": 0.0,
+      "normalization_max_abs_error": 4.172325134277344e-07,
+      "output_max_abs_error": 7.152557373046875e-07,
+      "padding_max_weight": 0.0,
+      "pre_output_max_abs_error": 9.5367431640625e-07
+    },
+    "decoder.layers.0.attention": {
+      "all_finite_nonnegative": true,
+      "batch_shape": [
+        1,
+        2,
+        134,
+        64
+      ],
+      "clamped_valid_rows": 0,
+      "future_max_weight": 0.0,
+      "normalization_max_abs_error": 4.76837158203125e-07,
+      "output_max_abs_error": 2.980232238769531e-07,
+      "padding_max_weight": 0.0,
+      "pre_output_max_abs_error": 4.76837158203125e-07
+    },
+    "session_encoder.layers.0.attention": {
+      "all_finite_nonnegative": true,
+      "batch_shape": [
+        1,
+        2,
+        16,
+        64
+      ],
+      "clamped_valid_rows": 0,
+      "future_max_weight": 0.0,
+      "normalization_max_abs_error": 2.980232238769531e-07,
+      "output_max_abs_error": 4.76837158203125e-07,
+      "padding_max_weight": 0.0,
+      "pre_output_max_abs_error": 5.960464477539062e-07
+    }
+  },
+  "causality": {
+    "max_logit_difference": 0.0,
+    "metric_labels_unused": true,
+    "positions_0_based": [
+      0,
+      79,
+      117
+    ],
+    "shift_and_bos_verified": true
+  },
+  "components": [
+    {
+      "color_scale": [
+        0,
+        1
+      ],
+      "colormap": "Reds",
+      "component": "action_encoder",
+      "crop_renormalized": false,
+      "displayed_positions_0_based": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "figures": [
+        {
+          "csv": "action_encoder_layer1_mean.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "mean",
+          "png": "action_encoder_layer1_mean.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "action_encoder_layer1_head01.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head01",
+          "png": "action_encoder_layer1_head01.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "action_encoder_layer1_head02.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head02",
+          "png": "action_encoder_layer1_head02.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        }
+      ],
+      "full_matrix": "action_encoder_layer1_full_heads.npy",
+      "full_shape_heads_queries_keys": [
+        2,
+        120,
+        120
+      ],
+      "last_displayed_row_mean_weights": [
+        0.06547494232654572,
+        0.0461483858525753,
+        0.06227446347475052,
+        0.03605649620294571,
+        0.08483341336250305,
+        0.04348071664571762,
+        0.09456150233745575,
+        0.1082153171300888,
+        0.051686301827430725,
+        0.0478801354765892,
+        0.11292564868927002,
+        0.0704984962940216,
+        0.05526920035481453,
+        0.05668633058667183,
+        0.06400879472494125
+      ],
+      "last_displayed_row_peak_key_position_0_based": 10,
+      "last_displayed_row_recent_five_displayed_key_mass": 0.35938847064971924,
+      "layer": 1,
+      "mean_crop_diagonal_range": [
+        0.05504302307963371,
+        1.0
+      ],
+      "mean_crop_row_sum_range": [
+        0.9999998211860657,
+        1.0000001192092896
+      ],
+      "omitted_positions_0_based": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ]
+    },
+    {
+      "color_scale": [
+        0,
+        1
+      ],
+      "colormap": "Reds",
+      "component": "session_encoder",
+      "crop_renormalized": false,
+      "displayed_positions_0_based": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "figures": [
+        {
+          "csv": "session_encoder_layer1_mean.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "mean",
+          "png": "session_encoder_layer1_mean.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "session_encoder_layer1_head01.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head01",
+          "png": "session_encoder_layer1_head01.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "session_encoder_layer1_head02.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head02",
+          "png": "session_encoder_layer1_head02.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        }
+      ],
+      "full_matrix": "session_encoder_layer1_full_heads.npy",
+      "full_shape_heads_queries_keys": [
+        2,
+        16,
+        16
+      ],
+      "last_displayed_row_mean_weights": [
+        0.06030504032969475,
+        0.06305181980133057,
+        0.020611343905329704,
+        0.01962321065366268,
+        0.05034058541059494,
+        0.019858241081237793,
+        0.07946515828371048,
+        0.08805915713310242,
+        0.09441135078668594,
+        0.027536146342754364,
+        0.009252926334738731,
+        0.07678539305925369,
+        0.12376183271408081,
+        0.049185700714588165,
+        0.21775203943252563
+      ],
+      "last_displayed_row_peak_key_position_0_based": 14,
+      "last_displayed_row_recent_five_displayed_key_mass": 0.4767378866672516,
+      "layer": 1,
+      "mean_crop_diagonal_range": [
+        0.01390960905700922,
+        0.9999999403953552
+      ],
+      "mean_crop_row_sum_range": [
+        0.9999997615814209,
+        1.0000001192092896
+      ],
+      "omitted_positions_0_based": [
+        15
+      ]
+    },
+    {
+      "color_scale": [
+        0,
+        1
+      ],
+      "colormap": "Reds",
+      "component": "correct_padding_encoder",
+      "crop_renormalized": false,
+      "displayed_positions_0_based": [
+        3,
+        8,
+        9,
+        30,
+        63,
+        76,
+        79,
+        81,
+        95,
+        108,
+        110,
+        114,
+        116,
+        117,
+        128
+      ],
+      "figures": [
+        {
+          "csv": "correct_padding_encoder_layer1_mean.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "mean",
+          "png": "correct_padding_encoder_layer1_mean.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "correct_padding_encoder_layer1_head01.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head01",
+          "png": "correct_padding_encoder_layer1_head01.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "correct_padding_encoder_layer1_head02.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head02",
+          "png": "correct_padding_encoder_layer1_head02.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        }
+      ],
+      "full_matrix": "correct_padding_encoder_layer1_full_heads.npy",
+      "full_shape_heads_queries_keys": [
+        2,
+        134,
+        134
+      ],
+      "last_displayed_row_mean_weights": [
+        0.0016679163090884686,
+        0.0010313896927982569,
+        0.0011692746775224805,
+        0.0037504120264202356,
+        0.006840060465037823,
+        0.00932531151920557,
+        0.00897382851690054,
+        0.009362058714032173,
+        0.008333312347531319,
+        0.008291320875287056,
+        0.007934304885566235,
+        0.02491159550845623,
+        0.022530216723680496,
+        0.007729377131909132,
+        0.00716229435056448
+      ],
+      "last_displayed_row_peak_key_position_0_based": 114,
+      "last_displayed_row_recent_five_displayed_key_mass": 0.07026778906583786,
+      "layer": 1,
+      "mean_crop_diagonal_range": [
+        0.00716229435056448,
+        0.08062063157558441
+      ],
+      "mean_crop_row_sum_range": [
+        0.04585722088813782,
+        0.17680831253528595
+      ],
+      "omitted_positions_0_based": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        109,
+        111,
+        112,
+        113,
+        115,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        129,
+        130,
+        131,
+        132,
+        133
+      ]
+    },
+    {
+      "color_scale": [
+        0,
+        1
+      ],
+      "colormap": "Reds",
+      "component": "decoder",
+      "crop_renormalized": false,
+      "displayed_positions_0_based": [
+        0,
+        3,
+        8,
+        9,
+        30,
+        63,
+        76,
+        79,
+        81,
+        95,
+        108,
+        110,
+        114,
+        116,
+        117
+      ],
+      "figures": [
+        {
+          "csv": "decoder_layer1_mean.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "mean",
+          "png": "decoder_layer1_mean.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "decoder_layer1_head01.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head01",
+          "png": "decoder_layer1_head01.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        },
+        {
+          "csv": "decoder_layer1_head02.csv",
+          "dimensions": [
+            15,
+            15
+          ],
+          "head": "head02",
+          "png": "decoder_layer1_head02.png",
+          "render_verification": {
+            "cell_color_max_uint8_difference": 0,
+            "dpi": [
+              599.9988,
+              599.9988
+            ],
+            "matrix_exactly_plotted": true,
+            "pixels": [
+              3480,
+              3210
+            ]
+          }
+        }
+      ],
+      "full_matrix": "decoder_layer1_full_heads.npy",
+      "full_shape_heads_queries_keys": [
+        2,
+        134,
+        134
+      ],
+      "last_displayed_row_mean_weights": [
+        0.012094422243535519,
+        0.003886035643517971,
+        0.0035294031258672476,
+        0.0034539015032351017,
+        0.004840359091758728,
+        0.007199126295745373,
+        0.008452415466308594,
+        0.009301373735070229,
+        0.009176639840006828,
+        0.012303495779633522,
+        0.012452390976250172,
+        0.012583412230014801,
+        0.023792997002601624,
+        0.025989290326833725,
+        0.015063690952956676
+      ],
+      "last_displayed_row_peak_key_position_0_based": 116,
+      "last_displayed_row_recent_five_displayed_key_mass": 0.0898817777633667,
+      "layer": 1,
+      "mean_crop_diagonal_range": [
+        0.01302857045084238,
+        1.0
+      ],
+      "mean_crop_row_sum_range": [
+        0.08182850480079651,
+        1.0
+      ],
+      "omitted_positions_0_based": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        80,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        109,
+        111,
+        112,
+        113,
+        115,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133
+      ]
+    }
+  ],
+  "displayed_group_boundaries_availability_verified": true,
+  "historical_session_lengths": [
+    294,
+    89,
+    17,
+    19,
+    70,
+    10,
+    205,
+    440,
+    375,
+    23,
+    5,
+    61,
+    131,
+    19,
+    119
+  ],
+  "historical_sessions": 15,
+  "hook_prediction_max_logit_difference": 0.0,
+  "selected_action_history_ordinal_1_based": 15,
+  "student": "student_03",
+  "target_session_length": 133,
+  "target_session_ordinal_1_based": 17,
+  "target_split": "test"
+}

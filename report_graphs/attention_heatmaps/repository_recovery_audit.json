@@ -1,0 +1,65 @@
+{
+  "repository": "https://github.com/Tanishgupta28/HITSKT-pure-performer-attention",
+  "source_main_commit": "dd196b3c964552df119d8f8f62e31296cd64c970",
+  "complete_reachable_history_commits": 343,
+  "refs_searched": [
+    {
+      "branch": "codex/junyi-assessment",
+      "sha": "878d68ae40590184b061b1b8986d51802196a2cb",
+      "tree_truncated": false,
+      "expected_checkpoint_path_history_entries": 0
+    },
+    {
+      "branch": "main",
+      "sha": "dd196b3c964552df119d8f8f62e31296cd64c970",
+      "tree_truncated": false,
+      "expected_checkpoint_path_history_entries": 0
+    },
+    {
+      "branch": "docs/junyi-integration-handoff",
+      "sha": "9ff17e674c37c3a9ad59201133f6fac9acc99381",
+      "tree_truncated": false,
+      "expected_checkpoint_path_history_entries": 0
+    },
+    {
+      "branch": "codex/adaptive-learning-platform",
+      "sha": "5492344e320a5fbbfec9a7f180f09bc452d5a910",
+      "tree_truncated": false,
+      "expected_checkpoint_path_history_entries": 0
+    },
+    {
+      "branch": "research/junyi-hitskt-prediction-samples-20261122",
+      "sha": "bbf9d772791c5e0ce32f45e4d7c51382d47ad263",
+      "tree_truncated": false,
+      "expected_checkpoint_path_history_entries": 0
+    },
+    {
+      "branch": "research/hitskt-favor-plus-v1",
+      "sha": "6f840bb88c4d032db30f3ca645c7bd3d6c733425",
+      "tree_truncated": false,
+      "expected_checkpoint_path_history_entries": 0
+    }
+  ],
+  "tags": [
+    "junyi-adaptive-runtime-v1"
+  ],
+  "releases": [
+    {
+      "name": "Junyi adaptive runtime inputs v1",
+      "tag": "junyi-adaptive-runtime-v1",
+      "assets": [
+        {
+          "name": "junyi-adaptive-runtime-v1.tar.gz.gpg",
+          "size": 182158,
+          "sha256": "sha256:e50e501cdc19b20babc85963656604a99d16b024b86557a8683bd7ab57fdf62b",
+          "description": "Encrypted Junyi pre-test extract and custom question bank, not ASSIST2012 checkpoint"
+        }
+      ]
+    }
+  ],
+  "workflow_runs": 0,
+  "artifact_query_limitation": "Direct repository artifacts endpoint was rejected by connector; the allowed workflow-run listing returned zero runs.",
+  "history_search_method": "Fetched unshallowed history for all heads and tags; enumerated all added/deleted path names with rename detection disabled. No ASSIST2012 checkpoint path was found; existing ASSIST2017 and FAVOR+ research artifacts were excluded.",
+  "assist2012_required_checkpoint_sha256": "7b400654fe6b6d704b9892ed12dc7d8c39ec96d15a37c9fbe7f195cac691023e",
+  "assist2012_checkpoint_recovered": false
+}
