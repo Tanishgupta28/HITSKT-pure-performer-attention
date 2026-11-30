@@ -1,0 +1,33 @@
+{
+  "session_store_files_sha256": {
+    "_SUCCESS": "37a40f08d8548dba289b9b0bb35bcf63b359f6d37ee86044ebc6b6da080b9ec1",
+    "correct.npy": "1d24e0abdb44df6e8fa5389a2f4859db9d1e47c8911eebd5a598bb7e8d69aacc",
+    "metadata.json": "b81ec6333b5ed731dcb0e6d78cc1a7c516490f465905d083fddaf02d95a41a7a",
+    "question.npy": "2db86072d58c696b220b4e2e47e8ecac9b387f5b4f21f59d03c7310f67ff2086",
+    "session_number.npy": "72e29676749808c67d2f479744314cc77caa6e035bbef1210f021b1d9c0449e2",
+    "session_offsets.npy": "e7caed19566b75e8ef05120e7e82766fb9e508d3fc0ff3fb1f4f5a0c90107258",
+    "session_split.npy": "8b2dde4daaf3b04806187bb142007275d20fd0d3e4a40e0a980914195276348a",
+    "session_student.npy": "0d0f7a05169c8c60bb401b5d4c16dc286e61b894fef6ff1583f6357ec4f58d4e",
+    "skill.npy": "2915e9e659573ed0a77b297789a99bceed5944eccca525b11ff4218f6f01403d",
+    "student_offsets.npy": "89c42f814e25f534a8ffe44aad435fe831ff0692775f775d1dea3d7ac8cd6214",
+    "timestamp_ms.npy": "062e36de1cb86b91c4ace5e81f3afde14a51a29cfda3537971147d604762e5c6"
+  },
+  "splits": {
+    "test": {
+      "ordered_event_id_sha256": "f5270ff1afaf6fbc071050af63e00cbead42f5cbeedb32ea5d37f0536f6a6021",
+      "target_examples": 63780,
+      "targets": 901241
+    },
+    "train": {
+      "ordered_event_id_sha256": "1886e81df0537f37143af57c9f73492a5fc0196f5529bb5ddb1304b5b3e66f7e",
+      "target_examples": 224457,
+      "targets": 3353476
+    },
+    "validation": {
+      "ordered_event_id_sha256": "68f223f287a1862090cc41f352a4f3236cf761e99234dc283453a31730cfd2f0",
+      "target_examples": 63780,
+      "targets": 918746
+    }
+  },
+  "strict_timestamp_history": true
+}

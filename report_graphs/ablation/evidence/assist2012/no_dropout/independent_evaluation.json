@@ -1,0 +1,33 @@
+{
+  "best_epoch": 20,
+  "checkpoint_sha256": "2a6271a83e316fec30c3651e1f6c57c33ccabe7f36ec4e721f52c53315de9c3b",
+  "dataset": "assist2012",
+  "device": "cuda",
+  "seed": 42,
+  "test": {
+    "accuracy": 0.7185092555709294,
+    "f1": 0.8072214357307266,
+    "loss": 0.5754811212604604,
+    "mse": 0.1915181979930761,
+    "precision": 0.7494007080040578,
+    "recall": 0.8747105652335735,
+    "roc_auc": 0.7273915086711309,
+    "targets": 901241,
+    "threshold": 0.5
+  },
+  "validation": {
+    "accuracy": 0.7371330052049206,
+    "f1": 0.8236714834760464,
+    "loss": 0.5435614662151279,
+    "mse": 0.17965217170896122,
+    "precision": 0.764232400787441,
+    "recall": 0.8931362132873942,
+    "roc_auc": 0.7518455802280699,
+    "targets": 918746,
+    "threshold": 0.5
+  },
+  "validation_and_test_target_ids_verified": true,
+  "variant": "no_dropout",
+  "verification": "exact equality of all validation and test metrics",
+  "verified": true
+}

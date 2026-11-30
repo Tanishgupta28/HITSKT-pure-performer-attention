@@ -1,0 +1,181 @@
+{
+  "base_commit": "dd196b3c964552df119d8f8f62e31296cd64c970",
+  "cuda": "13.4",
+  "datasets": {
+    "assist2012": {
+      "baseline_checkpoint_sha256": "7b400654fe6b6d704b9892ed12dc7d8c39ec96d15a37c9fbe7f195cac691023e",
+      "baseline_epoch": 23,
+      "baseline_test_auc": 0.7329927471443225,
+      "default_training_and_eval_logits_bitwise_equal": true,
+      "single_head_cuda_forward_and_gradients": {
+        "max_gradient_difference": 6.0908496379852295e-06,
+        "max_logit_difference": 1.990795135498047e-05
+      },
+      "variants": {
+        "no_dropout": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 2088287744,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.862484335899353,
+          "total_parameters": 84014081,
+          "trainable_parameters": 84014081
+        },
+        "no_layer_normalization": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 2086874624,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.9636117219924927,
+          "total_parameters": 84008961,
+          "trainable_parameters": 84008961
+        },
+        "no_linear_attention": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 1382313472,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.8057134747505188,
+          "total_parameters": 82962945,
+          "trainable_parameters": 40428545
+        },
+        "no_position_encoding": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 2086977024,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.7765095233917236,
+          "total_parameters": 84014081,
+          "trainable_parameters": 84014081
+        },
+        "single_head": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 2084093440,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.8739207983016968,
+          "total_parameters": 84014081,
+          "trainable_parameters": 84014081
+        }
+      }
+    },
+    "ednet_kt1": {
+      "baseline_checkpoint_sha256": "58d4b1f393d0fa8ec372ba8bcc00cc8b7168d37817d4badfd26ee42abffd03c8",
+      "baseline_epoch": 30,
+      "baseline_test_auc": 0.7693648364413692,
+      "default_training_and_eval_logits_bitwise_equal": true,
+      "single_head_cuda_forward_and_gradients": {
+        "max_gradient_difference": 7.536262273788452e-06,
+        "max_logit_difference": 7.176399230957031e-05
+      },
+      "variants": {
+        "no_dropout": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 231672320,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.9929373860359192,
+          "total_parameters": 5074433,
+          "trainable_parameters": 5074433
+        },
+        "no_layer_normalization": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 230808064,
+          "shared_initialization_exact": true,
+          "smoke_loss": 1.074880838394165,
+          "total_parameters": 5071873,
+          "trainable_parameters": 5071873
+        },
+        "no_linear_attention": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 142435328,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.9287936091423035,
+          "total_parameters": 4811009,
+          "trainable_parameters": 2141185
+        },
+        "no_position_encoding": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 231672320,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.8574800491333008,
+          "total_parameters": 5074433,
+          "trainable_parameters": 5074433
+        },
+        "single_head": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 338935296,
+          "shared_initialization_exact": true,
+          "smoke_loss": 1.0096944570541382,
+          "total_parameters": 5074433,
+          "trainable_parameters": 5074433
+        }
+      }
+    },
+    "junyi": {
+      "baseline_checkpoint_sha256": "2308c5bf0c850da1e55daf802a0853a30fac45eeed071c7162c68fc17bfa3bdd",
+      "baseline_epoch": 32,
+      "baseline_test_auc": 0.7978262055191263,
+      "default_training_and_eval_logits_bitwise_equal": true,
+      "single_head_cuda_forward_and_gradients": {
+        "max_gradient_difference": 3.5371631383895874e-06,
+        "max_logit_difference": 5.78761100769043e-05
+      },
+      "variants": {
+        "no_dropout": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 308947456,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.7143690586090088,
+          "total_parameters": 8271105,
+          "trainable_parameters": 8271105
+        },
+        "no_layer_normalization": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 307732992,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.7526727914810181,
+          "total_parameters": 8268545,
+          "trainable_parameters": 8268545
+        },
+        "no_linear_attention": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 192115200,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.723873496055603,
+          "total_parameters": 8007681,
+          "trainable_parameters": 3739521
+        },
+        "no_position_encoding": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 308947456,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.6596975326538086,
+          "total_parameters": 8271105,
+          "trainable_parameters": 8271105
+        },
+        "single_head": {
+          "cuda_step_completed": true,
+          "isolated_component_verified": true,
+          "peak_cuda_allocated_bytes": 459680256,
+          "shared_initialization_exact": true,
+          "smoke_loss": 0.7169962525367737,
+          "total_parameters": 8271105,
+          "trainable_parameters": 8271105
+        }
+      }
+    }
+  },
+  "gpu": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+  "scope": "bounded smoke steps and parity only",
+  "status": "verified",
+  "torch": "2.14.0a0+b2c75dd062.nv26.09"
+}

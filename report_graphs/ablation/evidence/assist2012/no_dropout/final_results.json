@@ -1,0 +1,35 @@
+{
+  "best_checkpoint_reloaded": true,
+  "best_epoch": 20,
+  "best_validation_auc": 0.7518455802280699,
+  "dataset": "assist2012",
+  "epoch_ceiling": 100,
+  "epochs_completed": 25,
+  "gpu": "NVIDIA H100 80GB HBM3 MIG 3g.40gb",
+  "min_delta": 0.0,
+  "model": "HiTSKT",
+  "patience": 5,
+  "runtime_seconds": 5414.503666377626,
+  "seed": 42,
+  "status": "complete",
+  "test": {
+    "accuracy": 0.7185092555709294,
+    "f1": 0.8072214357307266,
+    "loss": 0.5754811212604604,
+    "mse": 0.1915181979930761,
+    "precision": 0.7494007080040578,
+    "recall": 0.8747105652335735,
+    "roc_auc": 0.7273915086711309,
+    "targets": 901241,
+    "threshold": 0.5
+  },
+  "test_measurement": {
+    "peak_cuda_allocated_bytes": 6761708544,
+    "peak_cuda_reserved_bytes": 21005074432,
+    "seconds": 29.30557595845312,
+    "targets_per_second": 30753.22598258095
+  },
+  "total_parameters": 84014081,
+  "trainable_parameters": 84014081,
+  "variant": "no_dropout"
+}
