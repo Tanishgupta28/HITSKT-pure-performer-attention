@@ -92,6 +92,7 @@ def publish(base):
     for path, args in [
         (H / "publish.py", []),
         ("scripts/research_tables.py", ["--verify-live", str(W)]),
+        ("scripts/hyperparameter_tuning.py", ["--verify-live", str(W)]),
         ("scripts/checkpoint_manifest.py", []),
     ]:
         subprocess.run([sys.executable, "-B", str(path), *args], check=True)

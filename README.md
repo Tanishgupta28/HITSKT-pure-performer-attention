@@ -4,6 +4,10 @@
 
 [Project status](status.txt) · [Reproduction and recovery guide](reports/research-release/README.md) · [Paper tables](hyperparameter_tables/README.md) · [Model comparison](model_comparison.xlsx) · [Optuna ledger](optuna_trials.txt)
 
+**Consolidated hyperparameter tuning table** · [Excel](hyperparameter_tables/hyperparameter_tuning.xlsx) · [LaTeX](hyperparameter_tables/hyperparameter_tuning.tex) · [PDF](hyperparameter_tables/hyperparameter_tuning.pdf) · [PNG](hyperparameter_tables/hyperparameter_tuning.png)
+
+The table groups trials by dataset and bolds the highest validation ROC-AUC among completed full-study trials, including eligible imports. The EdNet-KT1 leader is provisional while its validation extension runs. The [table notes](hyperparameter_tables/README.md) explain pilots, interrupted trials and reproducibility. The five earlier tables remain available.
+
 The full studies selected configurations by validation ROC-AUC. Each of the three winners came from a previous controlled run or the historical default. The [held-out metrics](reports/linear-joint/final/heldout.csv) use the checkpoints locked on 26 December.
 
 | Dataset | Locked trial | Width | Adam LR | Validation ROC-AUC | Test ROC-AUC | Default test ROC-AUC |

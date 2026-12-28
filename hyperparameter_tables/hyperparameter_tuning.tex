@@ -1,0 +1,101 @@
+% Standalone paper table. Run pdfLaTeX twice. The longtable can also be included in a single-column landscape page.
+\documentclass[10pt]{article}
+\usepackage{times,longtable}
+\usepackage[a4paper,landscape,hmargin=10mm,vmargin=10mm]{geometry}
+\pagestyle{empty}
+\setlength{\tabcolsep}{7pt}
+\setlength{\arrayrulewidth}{0.35pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\LTcapwidth}{0.9\textwidth}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{4pt}
+\begin{document}
+\begin{longtable}{|c|c|c|c|c|c|c|c|c|c|}
+\caption{\textbf{Hyperparameter tuning for HiTSKT with Causal Linear Attention}}\label{tab:hitskt-tuning}\\
+\hline
+\textbf{\begin{tabular}{@{}c@{}}Dataset\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Trial\\number\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Learning\\rate\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Embedding\\dimension\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Attention\\heads\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Dropout\\rate\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Maximum\\batch size\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Best validation\\ROC-AUC\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Trial\\origin\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Trial status\end{tabular}} \\ \hline
+\endfirsthead
+\caption[]{\textbf{Hyperparameter tuning for HiTSKT with Causal Linear Attention} (continued)}\\
+\hline
+\textbf{\begin{tabular}{@{}c@{}}Dataset\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Trial\\number\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Learning\\rate\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Embedding\\dimension\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Attention\\heads\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Dropout\\rate\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Maximum\\batch size\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Best validation\\ROC-AUC\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Trial\\origin\end{tabular}} & \textbf{\begin{tabular}{@{}c@{}}Trial status\end{tabular}} \\ \hline
+\endhead
+\endfoot
+\endlastfoot
+ASSIST2012 & 0 & 0.000050000000 & 256 & 4 & 0.1000000000 & 64 & 0.756207061 & Imported & Complete \\ \hline
+ASSIST2012 & 1 & 0.000050000000 & 256 & 4 & 0.0000000000 & 64 & 0.751845580 & Imported & Complete \\ \hline
+ASSIST2012 & 2 & 0.000050000000 & 128 & 4 & 0.1000000000 & 64 & 0.754481021 & Imported & Complete \\ \hline
+ASSIST2012 & 3 & 0.000050000000 & 32 & 4 & 0.1000000000 & 64 & 0.751652343 & Imported & Complete \\ \hline
+ASSIST2012 & 4 & 0.000050000000 & 64 & 4 & 0.1000000000 & 64 & 0.753046832 & Imported & Complete \\ \hline
+ASSIST2012 & 5 & 0.000100000000 & 256 & 4 & 0.1000000000 & 64 & 0.757443361 & Imported & Complete \\ \hline
+ASSIST2012 & 6 & 0.000500000000 & 256 & 4 & 0.1000000000 & 64 & 0.759316850 & Imported & Complete \\ \hline
+\textbf{ASSIST2012} & \textbf{7} & \textbf{0.001000000000} & \textbf{256} & \textbf{4} & \textbf{0.1000000000} & \textbf{64} & \textbf{0.760073297} & \textbf{Imported} & \textbf{Selected} \\ \hline
+ASSIST2012 & 8 & 0.005000000000 & 256 & 4 & 0.1000000000 & 64 & 0.727562250 & Imported & Complete \\ \hline
+ASSIST2012 & 9 & 0.000010557553 & 128 & 4 & 0.4097097092 & 128 & 0.708226226 & Optuna & Pruned \\ \hline
+ASSIST2012 & 10 & 0.004812793071 & 64 & 4 & 0.3997775905 & 32 & 0.681870009 & Optuna & Complete \\ \hline
+ASSIST2012 & 11 & 0.000852452449 & 256 & 4 & 0.2343843133 & 16 & 0.757089035 & Optuna & Complete \\ \hline
+ASSIST2012 & 12 & 0.000720890294 & 32 & 4 & 0.2261683816 & 128 & 0.754782407 & Optuna & Complete \\ \hline
+ASSIST2012 & 13 & 0.000622560558 & 256 & 4 & 0.2067959071 & 32 & 0.758539409 & Optuna & Complete \\ \hline
+ASSIST2012 & 14 & 0.000309608791 & 256 & 4 & 0.0290514569 & 16 & 0.757543947 & Optuna & Complete \\ \hline
+ASSIST2012 & 15 & 0.001801596427 & 256 & 4 & 0.1786857019 & 64 & 0.745323461 & Optuna & Pruned \\ \hline
+ASSIST2012 & 16 & 0.000237159818 & 32 & 4 & 0.3076628132 & 32 & 0.754041713 & Optuna & Complete \\ \hline
+ASSIST2012 & 17 & 0.001343534345 & 64 & 4 & 0.1646525477 & 16 & 0.758734946 & Optuna & Complete \\ \hline
+ASSIST2012 & 18 & 0.000228420517 & 128 & 4 & 0.2970978615 & 128 & 0.758304560 & Optuna & Complete \\ \hline
+ASSIST2012 & 19 & 0.002441558204 & 256 & 4 & 0.4841092650 & 64 & 0.735852251 & Optuna & Complete \\ \hline
+ASSIST2012 & 20 & 0.000117414569 & 256 & 4 & 0.0473520803 & 64 & 0.758170471 & Optuna & Complete \\ \hline
+ASSIST2012 & 21 & 0.001424442056 & 64 & 4 & 0.1610672886 & 16 & 0.759017491 & Optuna & Complete \\ \hline
+ASSIST2012 & 22 & 0.000507860888 & 64 & 4 & 0.1552642737 & 16 & 0.756731485 & Optuna & Complete \\ \hline
+ASSIST2012 & 23 & 0.001219060914 & 64 & 4 & 0.1476512813 & 16 & 0.759097858 & Optuna & Complete \\ \hline
+ASSIST2012 & 24 & 0.000370983367 & 64 & 4 & 0.0556109880 & 16 & 0.755836149 & Optuna & Complete \\ \hline
+ASSIST2012 & 25 & 0.002279223474 & 64 & 4 & 0.1385448193 & 16 & 0.757921809 & Optuna & Complete \\ \hline
+ASSIST2012 & 26 & 0.001027629723 & 128 & 4 & 0.2704638023 & 32 & 0.759785032 & Optuna & Complete \\ \hline
+ASSIST2012 & 27 & 0.000981731028 & 128 & 4 & 0.2657330475 & 32 & 0.759906210 & Optuna & Complete \\ \hline
+ASSIST2012 & 28 & 0.003024362548 & 128 & 4 & 0.2757462832 & 32 & 0.754775220 & Optuna & Complete \\ \hline
+ASSIST2012 & P2 & 0.000500000000 & 64 & 4 & 0.1000000000 & 32 & 0.736258826 & Optuna & Pilot (2 epochs) \\ \hline
+ASSIST2012 & P4 & 0.000500000000 & 64 & 4 & 0.2000000000 & 32 & 0.735630887 & Optuna & Pilot (2 epochs) \\ \hline
+\pagebreak
+Junyi & 0 & 0.000050000000 & 128 & 2 & 0.1000000000 & 64 & 0.800850720 & Imported & Complete \\ \hline
+Junyi & 1 & 0.000050000000 & 128 & 2 & 0.0000000000 & 64 & 0.800176999 & Imported & Complete \\ \hline
+\textbf{Junyi} & \textbf{2} & \textbf{0.000050000000} & \textbf{256} & \textbf{2} & \textbf{0.1000000000} & \textbf{64} & \textbf{0.801096211} & \textbf{Imported} & \textbf{Selected} \\ \hline
+Junyi & 3 & 0.000050000000 & 32 & 2 & 0.1000000000 & 64 & 0.799992239 & Imported & Complete \\ \hline
+Junyi & 4 & 0.000050000000 & 64 & 2 & 0.1000000000 & 64 & 0.800780031 & Imported & Complete \\ \hline
+Junyi & 5 & 0.002175687658 & 256 & 2 & 0.4340152845 & 128 & 0.794699886 & Optuna & Complete \\ \hline
+Junyi & 6 & 0.000973788520 & 256 & 2 & 0.3776079477 & 32 & 0.797412162 & Optuna & Complete \\ \hline
+Junyi & 7 & 0.000010315169 & 256 & 2 & 0.2977462041 & 16 & 0.791908575 & Optuna & Pruned \\ \hline
+Junyi & 8 & 0.000439966002 & 32 & 2 & 0.2651842244 & 16 & 0.798980308 & Optuna & Complete \\ \hline
+Junyi & 9 & 0.000265754377 & 64 & 2 & 0.4876631448 & 32 & 0.799040446 & Optuna & Pruned \\ \hline
+Junyi & 10 & 0.004812793071 & 256 & 2 & 0.2253318688 & 128 & 0.734266800 & Optuna & Complete \\ \hline
+Junyi & 11 & 0.000015007499 & 128 & 2 & 0.1377758186 & 64 & 0.782418923 & Optuna & Pruned \\ \hline
+Junyi & 12 & 0.000145823926 & 128 & 2 & 0.0059518383 & 64 & 0.800549265 & Optuna & Complete \\ \hline
+Junyi & 13 & 0.000103615743 & 128 & 2 & 0.1627761928 & 64 & 0.801034777 & Optuna & Complete \\ \hline
+Junyi & 14 & 0.000128750103 & 128 & 2 & 0.1857820600 & 64 & 0.800924277 & Optuna & Complete \\ \hline
+Junyi & 15 & 0.000020695171 & 256 & 2 & 0.1693974556 & 64 & 0.795962335 & Optuna & Pruned \\ \hline
+Junyi & 16 & 0.000124542235 & 32 & 2 & 0.0554493635 & 32 & 0.797374627 & Optuna & Pruned \\ \hline
+Junyi & 17 & 0.000380720148 & 64 & 2 & 0.3212121324 & 16 & 0.799497968 & Optuna & Complete \\ \hline
+Junyi & 18 & 0.000085504891 & 128 & 2 & 0.2196393309 & 128 & 0.801036783 & Optuna & Complete \\ \hline
+Junyi & 19 & 0.000025121968 & 256 & 2 & 0.2374027479 & 128 & 0.796509705 & Optuna & Pruned \\ \hline
+Junyi & 20 & 0.000773527468 & 128 & 2 & 0.3256272034 & 128 & 0.799219168 & Optuna & Complete \\ \hline
+Junyi & 21 & 0.000092238958 & 128 & 2 & 0.1950305382 & 128 & 0.801057869 & Optuna & Complete \\ \hline
+Junyi & 22 & 0.000080685848 & 128 & 2 & 0.2125497942 & 128 & 0.800115641 & Optuna & Pruned \\ \hline
+Junyi & 23 & 0.000028522150 & 128 & 2 & 0.1314457656 & 128 & 0.792099774 & Optuna & Pruned \\ \hline
+Junyi & 24 & 0.000229093515 & 128 & 2 & 0.0556109880 & 128 & 0.800693074 & Optuna & Complete \\ \hline
+\pagebreak
+\textbf{EdNet-KT1} & \textbf{0} & \textbf{0.000080000000} & \textbf{128} & \textbf{2} & \textbf{0.1000000000} & \textbf{64} & \textbf{0.768176953} & \textbf{Imported} & \textbf{Provisional} \\ \hline
+EdNet-KT1 & 1 & 0.000080000000 & 128 & 2 & 0.0000000000 & 64 & 0.767791857 & Imported & Complete \\ \hline
+EdNet-KT1 & 2 & 0.000080000000 & 32 & 2 & 0.1000000000 & 64 & 0.765791606 & Imported & Complete \\ \hline
+EdNet-KT1 & 3 & 0.004642301579 & 64 & 2 & 0.4810347117 & 32 & 0.751238726 & Optuna & Complete \\ \hline
+EdNet-KT1 & 4 & 0.000014055942 & 128 & 2 & 0.2581049373 & 16 & 0.758836242 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 5 & 0.002887415030 & 128 & 2 & 0.3492415943 & 128 & 0.751862769 & Optuna & Interrupted \\ \hline
+EdNet-KT1 & 6 & 0.002887415030 & 128 & 2 & 0.3492415943 & 128 & 0.751862769 & Optuna & Complete (resumed) \\ \hline
+EdNet-KT1 & 7 & 0.000597687690 & 64 & 2 & 0.1984540445 & 64 & 0.763915503 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 8 & 0.000010373982 & 32 & 2 & 0.4365896945 & 16 & 0.749257093 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 9 & 0.000416257154 & 128 & 2 & 0.0078101982 & 128 & 0.766814209 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 10 & 0.000051253696 & 128 & 2 & 0.1858444618 & 32 & 0.762670163 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 11 & 0.000565804437 & 32 & 2 & 0.3352145363 & 64 & 0.760050166 & Optuna & Complete \\ \hline
+EdNet-KT1 & 12 & 0.000100862768 & 128 & 2 & 0.0027961511 & 64 & 0.767708592 & Optuna & Complete \\ \hline
+EdNet-KT1 & 13 & 0.000034546829 & 128 & 2 & 0.0851728443 & 64 & 0.761691478 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 14 & 0.000193975676 & 128 & 2 & 0.0901998090 & 64 & 0.767417193 & Optuna & Complete \\ \hline
+EdNet-KT1 & 15 & 0.000027205893 & 128 & 2 & 0.1351314234 & 64 & 0.760768828 & Optuna & Pruned \\ \hline
+EdNet-KT1 & 16 & 0.000172346377 & 64 & 2 & 0.0388252892 & 64 & 0.759943077 & Optuna & Running (3 epochs) \\ \hline
+\end{longtable}
+\noindent\makebox[\linewidth][c]{\parbox{675pt}{\small\textit{Notes.} Bold rows have the highest validation ROC-AUC among completed full-study trials. Provisional denotes an ongoing study. P2 and P4 are two-epoch pilots. EdNet-KT1 trial 6 resumed trial 5. Pilot, pruned and unfinished trials show their best observed scores and are ineligible for selection.}}
+\end{document}

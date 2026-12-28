@@ -1,5 +1,19 @@
 # HiTSKT paper tables
 
+## Consolidated tuning table
+
+[Excel worksheet](hyperparameter_tuning.xlsx) · [LaTeX longtable](hyperparameter_tuning.tex) · [Three-page PDF](hyperparameter_tuning.pdf) · [Continuous PNG](hyperparameter_tuning.png)
+
+The 28 December snapshot covers 71 joint-study records, including 17 imported runs, and two additional measured pilot configurations. Full-study trial numbers are local to each dataset. Only completed full-study rows compete for the highest validation ROC-AUC. The bold EdNet-KT1 row is provisional during the extension. Held-out scores play no part in the ranking.
+
+- ASSIST2012 P2 and P4 are distinct configurations from the [two-epoch pilot](../reports/linear-stage/results/optuna-assist2012.json). Pilot references 0 and 1 repeat the full-study imports. The duplicate pilot proposal 3 was skipped before evaluation.
+- EdNet-KT1 trial 6 resumed interrupted trial 5. Both records are shown for traceability. Count them as one configuration. Running and pruned rows show the highest saved validation score through the indicated snapshot.
+- The original inputs are the [ASSIST2012 and Junyi trial exports](../reports/linear-joint/final), [EdNet-KT1 extension](../reports/linear-joint/ednet-extension) and [study contracts](../reports/research-release/contracts). The Excel cells retain numeric values. The print versions use 12 decimal places for learning rates, 10 for dropout and 9 for validation ROC-AUC.
+
+Run `python -B scripts/hyperparameter_tuning.py` from the repository root with Python 3.12, XlsxWriter, Pillow, pdfLaTeX (times, longtable and geometry) and Poppler (pdftoppm). Add `--verify-live /workspace/hitskt-recovery/cla-joint-resumed` on the recovery host to check the four SQLite studies in read-only transactions. This command refreshes just the consolidated table using the latest available exports. The standalone TeX document compiles with two pdfLaTeX passes.
+
+## Earlier tables
+
 Each table has a numeric Excel worksheet, a LaTeX fragment, a 400 dpi PNG and a vector PDF. [All worksheets](all_tables.xlsx) and [all five pages](all_tables.pdf) use the same rows. The dataset order is ASSIST2012, Junyi, EdNet-KT1.
 
 | Table | Contents | Excel | LaTeX | PNG | PDF |
