@@ -1,0 +1,33 @@
+diff --git a/main.py b/main.py
+index 4c8d54f..d7513e4 100644
+--- a/main.py
++++ b/main.py
+@@ -36,7 +36,7 @@ def main():
+ 						help='number of actions in each session')
+ 	parser.add_argument('--embedding_size', type=int, default=256,
+ 						help='embedding dimensions')
+-	parser.add_argument('--learning_rate', type=int, default=5e-5,
++	parser.add_argument('--learning_rate', type=float, default=5e-5,
+ 						help='learning rate')
+ 	parser.add_argument('--d_inner', type=int, default=2048,
+ 						help='FFN dimension')
+@@ -48,13 +48,18 @@ def main():
+ 						help='k query dimensions')
+ 	parser.add_argument('--d_v', type=int, default=64,
+ 						help='v query dimensions')
+-	parser.add_argument('--dropout', type=int, default=0.1,
++	parser.add_argument('--dropout', type=float, default=0.1,
+ 						help='dropout')
+ 	parser.add_argument('--dataset', type=str, default='2017',
+ 						help='dropout')
+ 
+ 
++	parser.add_argument('--seed',type=int,default=42)
++	parser.add_argument('--verify-only',action='store_true')
+ 	params = parser.parse_args()
++	if params.dataset == 'assist2012':
++		from assist2012_adapter import run
++		return run(params)
+ 	dataset_name = './dataset/' + params.dataset + '.csv'
+ 
+ 	df = pd.read_csv(dataset_name, low_memory=False)

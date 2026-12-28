@@ -1,0 +1,71 @@
+{
+  "config": {
+    "arguments": {
+      "epoch_num": 100,
+      "batch_size": 64,
+      "session_size": 16,
+      "action_size": 64,
+      "embedding_size": 256,
+      "learning_rate": 5e-05,
+      "d_inner": 2048,
+      "n_layers": 1,
+      "n_head": 4,
+      "d_k": 64,
+      "d_v": 64,
+      "dropout": 0.1,
+      "dataset": "assist2012",
+      "seed": 42
+    },
+    "commit": "928441f33a2b67d6e8e49990f26faee1ebd7cf69",
+    "official_files": {
+      "model_layers.py": "60d8d7f3249ed1f653fdbe488859f448133c9f0bb22ad9c82fa3922cd5f960d1",
+      "attention_modules.py": "117ea32019af4d08d1de1d6207f624c6b9518684a9421b80d0cb4d7e73a5020b",
+      "mask_scr.py": "e2f727a8166eaeb4c6341b6e743d167d2e71cee1bdfbe30d6ab26a9eefacf152",
+      "sublayers.py": "a23da0ad079dc4f9c0f3e1c60132bdeb42f013a0fcf2517992ff9ef9121c6250"
+    },
+    "parameters": 84030209,
+    "maxima": [
+      153547,
+      265,
+      2,
+      21,
+      19092
+    ],
+    "python": "3.12.3",
+    "pytorch": "2.14.0a0+b2c75dd062.nv26.09",
+    "cuda": "13.4",
+    "numpy": "2.1.0",
+    "metadata": "b81ec6333b5ed731dcb0e6d78cc1a7c516490f465905d083fddaf02d95a41a7a"
+  },
+  "checks": {
+    "attention_modules": [
+      "actionEncoder.layer_stack.0.slf_attn",
+      "sessionEncoder.layer_stack.0.slf_attn",
+      "PCEncoder.layer_stack.0.slf_attn",
+      "my_decoder.layer_stack.0.enc_attn"
+    ],
+    "masked_keys": true,
+    "shifted_prefix_invariance": true,
+    "current_label_invariance": true,
+    "padding_invariance": true,
+    "strict_timestamps": true
+  },
+  "train": {
+    "sessions": 224457,
+    "windows": 316388,
+    "targets": 3353476,
+    "long_sessions": 2911,
+    "overflow_targets": 91931,
+    "ordered_ids_sha256": "1886e81df0537f37143af57c9f73492a5fc0196f5529bb5ddb1304b5b3e66f7e",
+    "first_sessions": 19092
+  },
+  "validation": {
+    "sessions": 63780,
+    "windows": 89948,
+    "targets": 918746,
+    "long_sessions": 869,
+    "overflow_targets": 26168,
+    "ordered_ids_sha256": "68f223f287a1862090cc41f352a4f3236cf761e99234dc283453a31730cfd2f0",
+    "first_sessions": 0
+  }
+}
