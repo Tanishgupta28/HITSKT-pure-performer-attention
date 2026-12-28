@@ -1,0 +1,144 @@
+HiTSKT with Causal Linear Attention
+Progress against prompt.txt | Updated 20 December 2026
+
+SUMMARY
+
+All 9 requested deliverables are available. One verification issue remains
+open. Both CUDA replays ran, but only EdNet-KT1 passed every metric check.
+Junyi passed the ROC-AUC check and missed the tolerance on four other metrics.
+
+The requested ASSIST2012 width comparison is complete for all 4 candidates.
+Width 256 remains best on validation ROC-AUC. The full research programme
+is still in progress. Larger studies remain on hold for budget review.
+
+DELIVERABLES FROM PROMPT.TXT
+
+1. CUDA replay results           Delivered with Junyi discrepancy documented
+2. Optimisation framework        Implemented and tested
+3. GPU pilots                    7 batch checks and 3 one-epoch pilots complete
+4. ASSIST2012 width results      3 new full runs and 1 reused baseline
+5. Optuna pilot                  2 new two-epoch trials and 2 imported controls
+6. GPU and storage estimates     Revised using measured timings
+7. Progress tracker              Updated in this file
+8. Reproducible commands         Saved in reports/linear-stage/commands.md
+9. Detailed report               Saved in reports/linear-stage/report.md
+
+PHASE 1 - BASELINE VERIFICATION
+
+Dataset      Test targets   Historical AUC   CUDA replay AUC   All metrics
+Junyi           2,456,402     0.7978262055      0.7978262103   FAIL
+EdNet-KT1      13,429,870     0.7693648364      0.7693648544   PASS
+
+Both checkpoint hashes matched before and after evaluation. Ordered
+split IDs, target coverage and labels passed verification. The absolute
+tolerance was 0.000001 for each metric.
+
+Junyi accuracy, precision, recall and F1 exceeded tolerance. The new run
+had 11 more correct predictions overall. Repeating with the original eight
+workers gave identical new results. There were 41 scores within 0.00001 of
+the 0.5 threshold. The original per-event scores were unavailable, so the
+cause is unresolved. Keep both records and flag the discrepancy.
+
+ASSIST2012 was independently reproduced and verified in the prior phase.
+Its test ROC-AUC was 0.732993. No recovery or baseline training was repeated.
+
+PHASE 2 - FRAMEWORK COMPLETE
+
+The command-line runner supports all three datasets, four hyperparameters,
+explicit seeds, validation-only selection, early stopping, checkpointing,
+resume, metric logs, timing, GPU monitoring and out-of-memory handling.
+It reuses the original model, loss, segmentation, splits and epoch loop.
+Tuning trials used training and validation data only.
+
+Final CPU suite on 19 December: 154 passed, 1 unrelated CUDA-only test
+skipped, 24 multiprocessing warnings. On 20 December all 10 saved best
+and last checkpoint files passed the stage SHA-256 manifest check.
+
+PHASE 3 - ASSIST2012 WIDTH COMPARISON COMPLETE
+
+Seed 42, Adam learning rate 0.00005, dropout 0.10, training batch cap 64,
+100-epoch ceiling and patience 5. Best epoch selected by validation ROC-AUC.
+
+Width   Best AUC   Val. BCE   Best/total epochs   Peak GiB   Run hours
+   32   0.751652   0.539602        80 / 85           1.45        2.22
+   64   0.753047   0.537693        52 / 57           1.82        1.55
+  128   0.754481   0.537368        38 / 43           2.99        1.50
+  256   0.756207   0.533101        23 / 28           9.37        1.90
+
+Width 256 is the reused reference. Width 128 trailed by 0.001726 AUC with
+about half as many parameters. These comparisons use one seed. Peak GiB
+means allocated GPU memory. Historical runtime also includes evaluation
+and I/O. New runs measured training, validation and state checks.
+
+The first epochs at widths 32, 64 and 128 took 91, 97 and 123 seconds.
+All three resumed from their pilot checkpoints and reached early stopping.
+Batch caps 16, 32, 64 and 128 passed feasibility checks on ASSIST2012.
+
+PHASE 4 - OPTUNA PILOT COMPLETE
+
+The ASSIST2012 SQLite study used TPE, a median pruner and validation AUC.
+It reopened successfully across three invocations. Two reference curves
+were imported, two new trials completed and one duplicate was skipped.
+Median-based pruning was tested separately in an automated test.
+
+Both new pilots used width 64, learning rate 0.0005 and batch cap 32.
+Dropout 0.10 reached 0.736259 validation AUC after two epochs.
+Dropout 0.20 reached 0.735631 validation AUC after two epochs.
+These are pilot scores only. No full-scale Optuna study was launched.
+
+PHASE 5 - INITIAL RESULTS AND FIGURES COMPLETE
+
+The results directory contains 9 full-run records, including 6 reused
+references and controls, with separate pilot and replay results.
+Tables are available in CSV and JSON. Seven figures are available in
+high-resolution PNG and PDF. Learning-rate and batch-cap figures contain
+only baseline points because the controlled sweeps are still pending.
+Missing historical memory figures and unavailable ablation checkpoint
+paths remain blank.
+
+PHASE 6 - METHODOLOGIES COMPLETE, FULL STUDIES DEFERRED
+
+Retention will measure the contribution of 1, 3, 5, 10 and 15 preceding
+sessions, elapsed gaps and the amount of past information available.
+GPU memory consumption is a separate engineering measurement.
+Stability will compare paired seeds 42, 43, 44, 45 and 46 after review.
+Neither full study has started.
+
+REMAINING WORK AND DECISIONS
+
+- Resolve or explicitly qualify the Junyi discrepancy before claiming
+  exact reproduction. Compare original per-event scores if recovered.
+- Run controlled width comparisons on Junyi and EdNet-KT1.
+- Run learning-rate and batch-cap sweeps. For dropout, all three datasets
+  already have comparable 0.00 and 0.10 controls. Four more proposed rates
+  per dataset remain for controlled comparisons.
+- Review compute and storage before full Optuna, retention or stability runs.
+
+BUDGET AND STORAGE
+
+The three new full width trials took 5.27 GPU-hours including their pilots.
+The original 135 GPU-hour plan now estimates 130.4 hours from scratch.
+The expanded remaining grid has 43 one-factor candidates, estimated at
+65 GPU-hours for five-epoch screening alone or about 163 GPU-hours with
+joint trials and continuations. These are alternative estimates. Do not
+add them together. Retention and five-seed stability are additional.
+
+Stage files occupied about 2.2 GiB at completion. Workspace free storage
+was about 25 GiB on 20 December, up from 19 GiB at stage completion.
+Twelve reference-size ASSIST2012 checkpoint pairs alone could exceed
+22 GiB. Review storage and archival capacity before scaling up.
+
+FILES AND PRESERVATION
+
+Reports and commands     reports/linear-stage/
+Methods                  reports/linear-stage/methodology.md
+Tables and figures       reports/linear-stage/results/
+Checkpoint manifest      reports/linear-stage/checkpoints.sha256
+Training and study CLI   scripts/tune_linear.py
+Private stage files      /workspace/hitskt-recovery/cla-stage/
+Width checkpoints        assist2012-width-{32,64,128}/best.pt under stage
+Optuna database          optuna-assist2012/study.db under stage
+
+The completed GPU jobs ran sequentially. Historical results, original
+checkpoints and Lumen were preserved. Nothing was pushed to GitHub.
+This 20 December update reviewed saved evidence and launched no new runs.

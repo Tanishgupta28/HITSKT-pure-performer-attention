@@ -1,0 +1,33 @@
+{
+  "dataset": "ednet_kt1",
+  "trial": 0,
+  "origin": "reference",
+  "config": {
+    "model": "HiTSKT with Causal Linear Attention",
+    "optimizer": "Adam",
+    "weight_decay": 0.0,
+    "dropout": 0.1,
+    "action_layers": 1,
+    "session_layers": 1,
+    "correct_layers": 1,
+    "decoder_layers": 1,
+    "history_sessions": 15,
+    "context_sessions_including_target": 16,
+    "token_budget": 32768,
+    "maximum_batch_size": 64,
+    "bucket_size": 512,
+    "width": 128,
+    "heads": 2,
+    "feedforward_width": 1024,
+    "learning_rate": 8e-05,
+    "epoch_ceiling": 40,
+    "dataset": "ednet_kt1",
+    "seed": 42,
+    "workers": 8
+  },
+  "metadata": "c08ac9eb1b2154de42b5faffd5b0914e635aab97a6e0adec0aeb568676f598f4",
+  "best_epoch": 30,
+  "validation_auc": 0.7681769525193056,
+  "checkpoint": "experiments/hitskt/ednet_kt1/full/best_model.pt",
+  "sha256": "58d4b1f393d0fa8ec372ba8bcc00cc8b7168d37817d4badfd26ee42abffd03c8"
+}

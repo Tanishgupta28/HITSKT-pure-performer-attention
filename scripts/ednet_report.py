@@ -252,9 +252,12 @@ def report(final):
         "Once 20 attempts finish, no further training is needed.",
     ]
     original = (B / "status.txt").read_text()
+    overview = Path("reports/research-release/overview.txt")
+    summary = overview.read_text().strip() + "\n\n" if overview.exists() else ""
     save(
         Path("status.txt"),
-        "\n".join(lines)
+        summary
+        + "\n".join(lines)
         + "\n\n--- ARCHIVED REPORT | 26 December, before extension ---\n\n"
         + original,
     )

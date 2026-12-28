@@ -1,0 +1,33 @@
+{
+  "dataset": "assist2012",
+  "trial": 7,
+  "origin": "reference",
+  "config": {
+    "model": "HiTSKT with Causal Linear Attention",
+    "optimizer": "Adam",
+    "weight_decay": 0.0,
+    "dropout": 0.1,
+    "action_layers": 1,
+    "session_layers": 1,
+    "correct_layers": 1,
+    "decoder_layers": 1,
+    "history_sessions": 15,
+    "context_sessions_including_target": 16,
+    "token_budget": 32768,
+    "maximum_batch_size": 64,
+    "bucket_size": 512,
+    "width": 256,
+    "heads": 4,
+    "feedforward_width": 2048,
+    "learning_rate": 0.001,
+    "epoch_ceiling": 100,
+    "dataset": "assist2012",
+    "seed": 42,
+    "workers": 2
+  },
+  "metadata": "b81ec6333b5ed731dcb0e6d78cc1a7c516490f465905d083fddaf02d95a41a7a",
+  "best_epoch": 4,
+  "validation_auc": 0.7600732973629417,
+  "checkpoint": "/workspace/hitskt-recovery/cla-width/assist2012-lr-0.001/best.pt",
+  "sha256": "f7656af91abbb4246cc8e882a712e7226095445a84d61a982531c5e80647a8c1"
+}

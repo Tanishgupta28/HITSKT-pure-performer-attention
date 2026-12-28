@@ -1,0 +1,6 @@
+number,dataset,status,width,learning_rate,dropout,maximum_batch_size,objective,intermediate,reference,directory,duplicate_of
+0,assist2012,COMPLETE,256,5e-05,0.1,64,0.7160987051862815,"{1: 0.708902632608791, 2: 0.7160987051862815}",experiments/hitskt/assist2012/full,,
+1,assist2012,COMPLETE,256,5e-05,0.0,64,0.7172880236392697,"{1: 0.7099532353215063, 2: 0.7172880236392697}",report_graphs/ablation/evidence/assist2012/no_dropout,,
+2,assist2012,COMPLETE,64,0.0005,0.1,32,0.7362588260601235,"{1: 0.7204301632013103, 2: 0.7362588260601235}",,/workspace/hitskt-recovery/cla-stage/optuna-assist2012/2,
+3,assist2012,PRUNED,64,0.0005,0.1,32,,{},,/workspace/hitskt-recovery/cla-stage/optuna-assist2012/3,2
+4,assist2012,COMPLETE,64,0.0005,0.2,32,0.7356308866509561,"{1: 0.7197416755063404, 2: 0.7356308866509561}",,/workspace/hitskt-recovery/cla-stage/optuna-assist2012/4,

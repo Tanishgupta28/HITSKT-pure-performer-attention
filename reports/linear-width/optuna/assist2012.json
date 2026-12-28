@@ -1,0 +1,41 @@
+{
+  "dataset": "assist2012",
+  "seed": 42,
+  "pruning_warmup": 12,
+  "grid": {
+    "width": [
+      32,
+      64,
+      128,
+      256
+    ],
+    "learning_rate": [
+      5e-05,
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "dropout": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "maximum_batch_size": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "completed_runs": [
+    "/workspace/hitskt-recovery/cla-stage/assist2012-width-128",
+    "/workspace/hitskt-recovery/cla-stage/assist2012-width-32",
+    "/workspace/hitskt-recovery/cla-stage/assist2012-width-64",
+    "/workspace/hitskt-recovery/cla-width/assist2012-lr-0.0001",
+    "/workspace/hitskt-recovery/cla-width/assist2012-lr-0.0005",
+    "/workspace/hitskt-recovery/cla-width/assist2012-lr-0.001"
+  ]
+}

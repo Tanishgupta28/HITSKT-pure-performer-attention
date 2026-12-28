@@ -44,86 +44,9 @@ assert (
 )
 for r in epochs:
     assert r["train"]["targets"] == 3353476 and r["validation"]["targets"] == 918746
-names = {"assist2012": "ASSIST2012", "junyi": "Junyi", "ednet_kt1": "EdNet-KT1"}
-fields = ["roc_auc", "accuracy", "precision", "recall", "f1", "mse", "loss"]
-titles = ["ROC-AUC", "Accuracy", "Precision", "Recall", "F1", "MSE", "BCE"]
+from comparison import comparisons, peak, names, fields, titles
 
-
-def row(name, group, test, n):
-    return dict(
-        model=name,
-        group=group,
-        **{k: test.get(k) for k in fields},
-        trainable_parameters=n,
-    )
-
-
-ds = {}
-for d, title in names.items():
-    test = load(F / f"{d}-heldout.json")
-    assert test["selection"] == load(F / f"{d}-locked.json")
-    hits = load(Path("experiments/hitskt") / d / "full/final_results.json")
-    n = (
-        hits["trainable_parameters"]
-        if d == "ednet_kt1"
-        else load(Path(test["selection"]["checkpoint"]).parent / "result.json")[
-            "parameters"
-        ]
-    )
-    rows = [
-        row("CLA selected", "Selected", test["metrics"], n),
-        row("CLA default", "Baseline", hits["test"], hits["trainable_parameters"]),
-    ]
-    if d == "assist2012":
-        rows.append(
-            row(
-                "Original HiTSKT",
-                "Official",
-                orig["test"],
-                orig["trainable_parameters"],
-            )
-        )
-    for model in ["DKT", "DKVMN", "SAKT", "RKT"]:
-        run = Path("experiments") / model.lower() / d / "full"
-        if not (run / "_SUCCESS").exists():
-            assert d == "ednet_kt1" and model == "DKT"
-            rows.append(
-                row(
-                    model,
-                    "Incomplete",
-                    {},
-                    load(run / "config.json")["trainable_parameters"],
-                )
-            )
-            continue
-        f = load(run / "final_results.json")
-        assert (
-            f["test"]["targets"] == test["metrics"]["targets"]
-            and f["test"]["threshold"] == 0.5
-            and f["seed"] == 42
-        )
-        rows.append(row(model, "Baseline", f["test"], f["trainable_parameters"]))
-    for r in csv.DictReader(open("report_graphs/ablation/ablation_results.csv")):
-        if r["dataset"] == d and r["status"] == "verified":
-            f = load(
-                Path("report_graphs/ablation")
-                / r["evidence_directory"]
-                / "final_results.json"
-            )
-            assert (
-                f["test"]["targets"] == test["metrics"]["targets"]
-                and f["test"]["threshold"] == 0.5
-            )
-            rows.append(
-                row(r["architecture"], "Ablation", f["test"], f["trainable_parameters"])
-            )
-    ds[d] = rows
-
-
-def peak(rows, k):
-    return (min if k in ("loss", "mse") else max)(
-        r[k] for r in rows if r[k] is not None
-    )
+ds = comparisons(orig)
 
 
 def leader(rows, k):

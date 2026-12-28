@@ -1,0 +1,41 @@
+HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:09:11 UTC
+
+In progress | 2/10 additional attempts finished | 12/20 EdNet attempts overall
+Extension outcomes: 1 complete, 1 pruned, 0 OOM. Recorded epoch hours 19.18.
+Remaining additional attempts 8, counting any active attempt once.
+SQLite RUNNING #16 | saved epochs 2 | best validation AUC 0.758401717
+
+VALIDATION ROC-AUC | Completed trials only
+Previously locked selection (unchanged)  #0  AUC 0.768176953  BCE 0.519279229  epoch 30/35
+  width 128, LR 8e-05, dropout 0.1, cap 64
+Best of initial ten  #12  AUC 0.767708592  BCE 0.519780154  epoch 16/21
+  width 128, LR 0.00010086276762296088, dropout 0.0027961511033637917, cap 64
+Best of additional ten  #14  AUC 0.767417193  BCE 0.519968788  epoch 16/21
+  width 128, LR 0.00019397567586865248, dropout 0.09019980899231435, cap 64
+Best joint result over both blocks  #12  AUC 0.767708592  BCE 0.519780154  epoch 16/21
+  width 128, LR 0.00010086276762296088, dropout 0.0027961511033637917, cap 64
+Best including imported references  #0  AUC 0.768176953  BCE 0.519279229  epoch 30/35
+  width 128, LR 8e-05, dropout 0.1, cap 64
+Best extension minus locked #0  -0.000759759. Change versus initial joint best  -0.000291398.
+
+No held-out evaluation was run for this extension. The original selection, test
+metrics and final graphs remain under reports/linear-joint/final/. Any new
+test evaluation requires approval. ASSIST2012 and Junyi are unchanged.
+The existing TPE sampler, seed 42, median pruner, patience 5, 40-epoch ceiling,
+training batch caps and 32,768-token budget are unchanged. Widths 32/64/128,
+log LR 1e-5 to 0.005, dropout 0 to 0.5 and caps 16/32/64/128. Seed for
+each TPE invocation is 42 plus the prior record count, as in the initial study.
+Study /workspace/hitskt-recovery/cla-joint-resumed/ednet_kt1/study.db
+Queue, train and resource logs /workspace/hitskt-recovery/cla-joint-resumed/ednet-extension/
+Extension outputs reports/linear-joint/ednet-extension/
+Free storage 97.95 GiB. Original EdNet checkpoint and evaluation lock preserved.
+
+CONTROLS | Run from the project root
+Monitor    bash scripts/ednet_extension.sh status
+Live logs  tail -F /workspace/hitskt-recovery/cla-joint-resumed/ednet-extension/{queue,train}.log
+Stop       bash scripts/ednet_extension.sh stop
+Resume     bash scripts/ednet_extension.sh resume
+Stop requests a pause at the next saved epoch boundary. Wait for PAUSED in
+queue.log before resuming. A continuation may receive a new Optuna ID with
+the same resume ID. Checkpoints include optimizer, RNG and training history.
+Once 20 attempts finish, no further training is needed.

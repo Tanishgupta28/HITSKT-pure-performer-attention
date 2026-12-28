@@ -1,0 +1,26 @@
+diff --git a/scripts/train_hitskt.py b/scripts/train_hitskt.py
+index 4b0158a..b99aeee 100644
+--- a/scripts/train_hitskt.py
++++ b/scripts/train_hitskt.py
+@@ -56,16 +56,19 @@ def _run_epoch(
+     optimizer: torch.optim.Optimizer | None,
+     workers: int,
+     verify_target_coverage: bool = False,
++    sampler_seed: int = PROJECT_SEED,
++    training_batch_size: int | None = None,
+ ) -> dict[str, float | int]:
+     training = optimizer is not None
+     model.train(training)
+     loader, sampler = make_session_dataloader(
+         dataset,
+         token_budget=int(HITSKT_COMMON_CONFIG["token_budget"]),
+-        maximum_batch_size=int(HITSKT_COMMON_CONFIG["maximum_batch_size"]),
++        maximum_batch_size=(training_batch_size if training and training_batch_size is not None
++                            else int(HITSKT_COMMON_CONFIG["maximum_batch_size"])),
+         bucket_size=int(HITSKT_COMMON_CONFIG["bucket_size"]),
+         shuffle=training,
+-        seed=PROJECT_SEED,
++        seed=sampler_seed,
+         workers=workers,
+         pin_memory=torch.cuda.is_available(),
+     )

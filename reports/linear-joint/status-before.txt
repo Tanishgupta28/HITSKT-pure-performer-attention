@@ -1,0 +1,66 @@
+HiTSKT with Causal Linear Attention
+Progress through 21 December 2026
+
+STAGE SUMMARY
+Eight new full experiments completed. All GPU jobs for this stage ended.
+28.45 measured epoch hours, 28.54 elapsed hours against 30 hours allowed.
+No full Optuna study, retention study, seed sweep or new test replay ran.
+
+STORAGE AND CHECKPOINTS
+Storage investigation and compact best-checkpoint management complete.
+Full optimizer, RNG and resume history retained in last.pt for each run.
+All eight checkpoint pairs loaded and verified. New stage used 5.39 GiB.
+About 24.56 GiB free at admission, 113.54 GiB at final check. Shared
+filesystem accounting changed independently. No old files deleted.
+
+JUNYI REPLAY INVESTIGATION
+The historical ROC-AUC matched within tolerance. Four threshold metrics
+still fail the 0.000001 check. The same probability cutoff and pooled
+metric formulas reproduce the two confusion matrices exactly. The CUDA
+replay has a net 11 additional correct classifications. Historical scores
+per target are missing, so the precise source of the difference is open.
+
+CONTROLLED WIDTHS - BEST VALIDATION ROC-AUC, SEED 42
+Dataset            32          64         128         256
+ASSIST2012      0.751652    0.753047    0.754481    0.756207
+Junyi           0.799992    0.800780    0.800851    0.801096
+EdNet-KT1       0.765792    Pending     0.768177    GPU OOM
+
+10 of 12 settings have full results. All four ASSIST2012 results and both
+width-128 references were reused. EdNet width 256 failed even on a single
+required history during backpropagation. No score is assigned.
+
+ASSIST2012 LEARNING RATE - FIXED WIDTH 256, SEED 42
+Rate          Validation AUC   Best epoch   Total epochs
+0.00001          Pending
+0.00005          0.756207          23           28    Reused reference
+0.0001           0.757443          12           17
+0.0005           0.759317           7           12
+0.001            0.760073           4            9    Best observed
+0.005            0.727562           4            9
+
+5 of 6 rates have full results. No held-out test data entered selection.
+155 tests passed, one unrelated CUDA-only test skipped, 24 fork warnings.
+Three Optuna plans prepared. Reference import checked without sampling
+or training trials. Eight, five and three eligible records were imported
+for ASSIST2012, Junyi and EdNet-KT1 respectively, without duplicates.
+
+PENDING WORK
+1. EdNet-KT1 width 64 (estimated 12-16 hours).
+2. ASSIST2012 LR 0.00001 (estimated 2-10 hours).
+3. Separate technical review for EdNet width 256 on the 40 GB device.
+4. Remaining LR, dropout and batch-cap sweeps. Budget review before
+   full Optuna studies, retention experiments and five-seed analysis.
+5. Compare historical Junyi target-level scores if they become available.
+
+EVIDENCE AND PATHS
+reports/linear-width/report.md
+reports/linear-width/storage.md
+reports/linear-width/junyi-discrepancy.md
+reports/linear-width/commands.md
+reports/linear-width/tracker.csv
+reports/linear-width/results/
+reports/linear-width/optuna/
+/workspace/hitskt-recovery/cla-width/
+Prior tracker saved in reports/linear-width/status-before-width.txt.
+Historical results, original checkpoints and Lumen preserved. No Git push.

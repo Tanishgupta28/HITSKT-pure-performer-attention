@@ -1,0 +1,75 @@
+[
+  {
+    "number": 0,
+    "dataset": "assist2012",
+    "status": "COMPLETE",
+    "width": 256,
+    "learning_rate": 5e-05,
+    "dropout": 0.1,
+    "maximum_batch_size": 64,
+    "objective": 0.7160987051862815,
+    "intermediate": {
+      "1": 0.708902632608791,
+      "2": 0.7160987051862815
+    },
+    "reference": "experiments/hitskt/assist2012/full"
+  },
+  {
+    "number": 1,
+    "dataset": "assist2012",
+    "status": "COMPLETE",
+    "width": 256,
+    "learning_rate": 5e-05,
+    "dropout": 0.0,
+    "maximum_batch_size": 64,
+    "objective": 0.7172880236392697,
+    "intermediate": {
+      "1": 0.7099532353215063,
+      "2": 0.7172880236392697
+    },
+    "reference": "report_graphs/ablation/evidence/assist2012/no_dropout"
+  },
+  {
+    "number": 2,
+    "dataset": "assist2012",
+    "status": "COMPLETE",
+    "width": 64,
+    "learning_rate": 0.0005,
+    "dropout": 0.1,
+    "maximum_batch_size": 32,
+    "objective": 0.7362588260601235,
+    "intermediate": {
+      "1": 0.7204301632013103,
+      "2": 0.7362588260601235
+    },
+    "directory": "/workspace/hitskt-recovery/cla-stage/optuna-assist2012/2"
+  },
+  {
+    "number": 3,
+    "dataset": "assist2012",
+    "status": "PRUNED",
+    "width": 64,
+    "learning_rate": 0.0005,
+    "dropout": 0.1,
+    "maximum_batch_size": 32,
+    "objective": null,
+    "intermediate": {},
+    "directory": "/workspace/hitskt-recovery/cla-stage/optuna-assist2012/3",
+    "duplicate_of": 2
+  },
+  {
+    "number": 4,
+    "dataset": "assist2012",
+    "status": "COMPLETE",
+    "width": 64,
+    "learning_rate": 0.0005,
+    "dropout": 0.2,
+    "maximum_batch_size": 32,
+    "objective": 0.7356308866509561,
+    "intermediate": {
+      "1": 0.7197416755063404,
+      "2": 0.7356308866509561
+    },
+    "directory": "/workspace/hitskt-recovery/cla-stage/optuna-assist2012/4"
+  }
+]

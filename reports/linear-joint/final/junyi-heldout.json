@@ -1,0 +1,48 @@
+{
+  "selection": {
+    "dataset": "junyi",
+    "trial": 2,
+    "origin": "reference",
+    "config": {
+      "model": "HiTSKT with Causal Linear Attention",
+      "optimizer": "Adam",
+      "weight_decay": 0.0,
+      "dropout": 0.1,
+      "action_layers": 1,
+      "session_layers": 1,
+      "correct_layers": 1,
+      "decoder_layers": 1,
+      "history_sessions": 15,
+      "context_sessions_including_target": 16,
+      "token_budget": 32768,
+      "maximum_batch_size": 64,
+      "bucket_size": 512,
+      "width": 256,
+      "heads": 2,
+      "feedforward_width": 1024,
+      "learning_rate": 5e-05,
+      "epoch_ceiling": 50,
+      "dataset": "junyi",
+      "seed": 42,
+      "workers": 8
+    },
+    "metadata": "581ee6f42d96681d3421991dd96ba628834175f53f57cc47e2f712b45023d4cd",
+    "best_epoch": 19,
+    "validation_auc": 0.8010962111880116,
+    "checkpoint": "/workspace/hitskt-recovery/cla-width/junyi-width-256/best.pt",
+    "sha256": "89bbb73334ac0f2d4c16ae8eec431507fee8fac0828a447fed1e82a7898b5dce"
+  },
+  "metrics": {
+    "targets": 2456402,
+    "loss": 0.4974069565863528,
+    "roc_auc": 0.7981882392942066,
+    "accuracy": 0.7557036673964603,
+    "precision": 0.7875560975531,
+    "recall": 0.8769497576904154,
+    "f1": 0.8298524474889988,
+    "mse": 0.1647081579782971,
+    "threshold": 0.5
+  },
+  "finished": "2026-12-26 15:21:24 UTC",
+  "seconds": 112.81424067902844
+}

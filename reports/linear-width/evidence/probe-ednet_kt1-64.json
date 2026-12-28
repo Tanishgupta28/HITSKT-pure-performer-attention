@@ -1,0 +1,41 @@
+{
+  "dataset": "ednet_kt1",
+  "width": 64,
+  "parameters": 2473729,
+  "status": "PASS",
+  "measurements": [
+    {
+      "split": "train",
+      "history_slots": 82410,
+      "target_slots": 3,
+      "outer_product_bytes": 675102720,
+      "allocated": 2998203904,
+      "reserved": 3625975808
+    },
+    {
+      "split": "train",
+      "history_slots": 32232,
+      "target_slots": 10348,
+      "outer_product_bytes": 264044544,
+      "allocated": 1368581120,
+      "reserved": 3625975808
+    },
+    {
+      "split": "validation",
+      "history_slots": 121305,
+      "target_slots": 66,
+      "outer_product_bytes": 993730560,
+      "allocated": 3236809216,
+      "reserved": 3835691008
+    },
+    {
+      "split": "validation",
+      "history_slots": 540,
+      "target_slots": 6661,
+      "outer_product_bytes": 4423680,
+      "allocated": 274442240,
+      "reserved": 3835691008
+    }
+  ],
+  "seconds": 1.7999768080189824
+}

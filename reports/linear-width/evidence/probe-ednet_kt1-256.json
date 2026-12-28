@@ -1,0 +1,16 @@
+{
+  "dataset": "ednet_kt1",
+  "width": 256,
+  "parameters": 10669057,
+  "status": "OOM",
+  "measurements": [
+    {
+      "split": "train",
+      "history_slots": 82410,
+      "target_slots": 3,
+      "outer_product_bytes": 10801643520
+    }
+  ],
+  "error": "CUDA out of memory. Tried to allocate 10.06 GiB. GPU 0 has a total capacity of 39.38 GiB of which 7.77 GiB is free. Of the allocated memory 31.10 GiB is allocated by PyTorch, and 107.60 MiB is reserved by PyTorch but unallocated.",
+  "seconds": 1.8946162890642881
+}

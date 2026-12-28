@@ -1,0 +1,42 @@
+HiTSKT with Causal Linear Attention | Project status | 28 December 2026 UTC
+
+COMPLETED
+All three session stores passed file and ordered-target checks. ASSIST2012
+default training and independent evaluation reproduced the recorded result.
+The width and learning-rate studies finished 11 new controlled fits. Separate
+short Optuna pilots are excluded from the full study. Seventeen earlier runs
+were imported. The initial 50 new attempts produced 34 complete fits and 16
+prunes in 110.40 recorded epoch hours. Each winner was locked before testing.
+
+Dataset       Locked   Width    Adam LR   Val AUC     Test AUC    Default test
+ASSIST2012        #7     256    0.00100   0.7600733   0.7375700   0.7329927
+Junyi             #2     256    0.00005   0.8010962   0.7981882   0.7978262
+EdNet-KT1         #0     128    0.00008   0.7681770   0.7693649   0.7693648
+
+All three selections use dropout 0.1 and batch cap 64. They came from earlier
+runs. EdNet reuses the default weights. The best new runs and their exact
+parameters are in hyperparameter_tables/04_sampled.* and evidence.json.
+See model_comparison.xlsx and model_comparison.txt for held-out comparisons.
+Trial histories, plots, importance and evaluation locks are in reports/linear-joint/.
+Reproduction commands and checkpoint hashes are in reports/research-release/.
+
+ONGOING AND PENDING AT PUBLICATION
+The second EdNet block is validation-only. The live section below gives the
+latest saved progress. No new held-out score or change to the lock is planned.
+The original softmax HiTSKT ASSIST2012 job passed CPU checks for 3,353,476
+training and 918,746 validation targets. It is queued behind EdNet. No official
+training or test score is available yet. After evaluation, verify the checkpoint,
+coverage and epochs, refresh the comparisons and tables, and publish a follow-up.
+No original runs on Junyi or EdNet are recorded. GitHub publication is blocked
+by missing Git credentials and denied connector write access.
+
+INTERRUPTIONS AND LIMITATIONS
+EdNet #5 was interrupted by stale filesystem locks. #6 resumed from epoch 1
+and completed at epoch 6. Count this as one attempt. The old RUNNING
+record is archived. Width 256 exceeded EdNet GPU memory during preflight.
+Standalone EdNet width 64 and ASSIST2012 LR 0.00001 remained outside the
+controlled-run budget. Historical Junyi replay matched AUC but four threshold
+metrics differed beyond tolerance. The original per-target scores are absent.
+EdNet DKT and four EdNet ablations have no verified full test score. Estimates
+use one seed. Early-epoch importance and full-fit importance answer different
+questions. No significance or attention-only effect is established.

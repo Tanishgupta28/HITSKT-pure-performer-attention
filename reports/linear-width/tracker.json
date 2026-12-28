@@ -1,0 +1,182 @@
+[
+  {
+    "dataset": "assist2012",
+    "factor": "width",
+    "setting": 32,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.7516523428563255,
+    "epoch": 80,
+    "run": "assist2012-width-32"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "width",
+    "setting": 64,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.7530468315044363,
+    "epoch": 52,
+    "run": "assist2012-width-64"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "width",
+    "setting": 128,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.7544810211291009,
+    "epoch": 38,
+    "run": "assist2012-width-128"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "width",
+    "setting": 256,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.756207060746916,
+    "epoch": 23,
+    "run": "assist2012-default"
+  },
+  {
+    "dataset": "junyi",
+    "factor": "width",
+    "setting": 32,
+    "status": "COMPLETE",
+    "validation_auc": 0.7999922392608597,
+    "epoch": 48,
+    "run": "junyi-width-32"
+  },
+  {
+    "dataset": "junyi",
+    "factor": "width",
+    "setting": 64,
+    "status": "COMPLETE",
+    "validation_auc": 0.8007800312588039,
+    "epoch": 48,
+    "run": "junyi-width-64"
+  },
+  {
+    "dataset": "junyi",
+    "factor": "width",
+    "setting": 128,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.8008507199510555,
+    "epoch": 32,
+    "run": "junyi-default"
+  },
+  {
+    "dataset": "junyi",
+    "factor": "width",
+    "setting": 256,
+    "status": "COMPLETE",
+    "validation_auc": 0.8010962111880116,
+    "epoch": 19,
+    "run": "junyi-width-256"
+  },
+  {
+    "dataset": "ednet_kt1",
+    "factor": "width",
+    "setting": 32,
+    "status": "COMPLETE",
+    "validation_auc": 0.7657916057601986,
+    "epoch": 38,
+    "run": "ednet_kt1-width-32"
+  },
+  {
+    "dataset": "ednet_kt1",
+    "factor": "width",
+    "setting": 64,
+    "status": "PENDING_BUDGET",
+    "validation_auc": null,
+    "epoch": null,
+    "run": "ednet_kt1-width-64"
+  },
+  {
+    "dataset": "ednet_kt1",
+    "factor": "width",
+    "setting": 128,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.7681769525193056,
+    "epoch": 30,
+    "run": "ednet_kt1-default"
+  },
+  {
+    "dataset": "ednet_kt1",
+    "factor": "width",
+    "setting": 256,
+    "status": "FAILED_PREFLIGHT_OOM",
+    "validation_auc": null,
+    "epoch": null,
+    "run": "ednet_kt1-width-256"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "assist2012-lr",
+    "setting": 1e-05,
+    "status": "PENDING_BUDGET",
+    "validation_auc": null,
+    "epoch": null,
+    "run": null
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "assist2012-lr",
+    "setting": 5e-05,
+    "status": "REUSED_FULL",
+    "validation_auc": 0.756207060746916,
+    "epoch": 23,
+    "run": "assist2012-default"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "assist2012-lr",
+    "setting": 0.0001,
+    "status": "COMPLETE",
+    "validation_auc": 0.7574433612302022,
+    "epoch": 12,
+    "run": "assist2012-lr-0.0001"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "assist2012-lr",
+    "setting": 0.0005,
+    "status": "COMPLETE",
+    "validation_auc": 0.7593168503738006,
+    "epoch": 7,
+    "run": "assist2012-lr-0.0005"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "assist2012-lr",
+    "setting": 0.001,
+    "status": "COMPLETE",
+    "validation_auc": 0.7600732973629417,
+    "epoch": 4,
+    "run": "assist2012-lr-0.001"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "assist2012-lr",
+    "setting": 0.005,
+    "status": "COMPLETE",
+    "validation_auc": 0.7275622495135068,
+    "epoch": 4,
+    "run": "assist2012-lr-0.005"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "prior_optuna_pilot",
+    "setting": 2,
+    "status": "PRIOR_PILOT_ONLY",
+    "validation_auc": 0.7362588260601235,
+    "epoch": 2,
+    "run": "cla-stage/optuna-assist2012/2"
+  },
+  {
+    "dataset": "assist2012",
+    "factor": "prior_optuna_pilot",
+    "setting": 4,
+    "status": "PRIOR_PILOT_ONLY",
+    "validation_auc": 0.7356308866509561,
+    "epoch": 2,
+    "run": "cla-stage/optuna-assist2012/4"
+  }
+]

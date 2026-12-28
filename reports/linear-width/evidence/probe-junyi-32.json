@@ -1,0 +1,41 @@
+{
+  "dataset": "junyi",
+  "width": 32,
+  "parameters": 2021697,
+  "status": "PASS",
+  "measurements": [
+    {
+      "split": "train",
+      "history_slots": 30630,
+      "target_slots": 114,
+      "outer_product_bytes": 62730240,
+      "allocated": 616605696,
+      "reserved": 723517440
+    },
+    {
+      "split": "train",
+      "history_slots": 1350,
+      "target_slots": 2042,
+      "outer_product_bytes": 2764800,
+      "allocated": 172526080,
+      "reserved": 729808896
+    },
+    {
+      "split": "validation",
+      "history_slots": 30630,
+      "target_slots": 3,
+      "outer_product_bytes": 62730240,
+      "allocated": 358779904,
+      "reserved": 729808896
+    },
+    {
+      "split": "validation",
+      "history_slots": 5895,
+      "target_slots": 1536,
+      "outer_product_bytes": 12072960,
+      "allocated": 142917632,
+      "reserved": 729808896
+    }
+  ],
+  "seconds": 1.4787693659309298
+}

@@ -1,0 +1,140 @@
+HiTSKT PROJECT - OVERALL PROGRESS REPORT
+Status as of 19 December 2026
+Setup and recovery verified on 16 December 2026
+
+SUMMARY
+The preparation and recovery work requested in prompt.txt is 100% complete.
+Of the seven main research tasks, two are partially complete and five are
+pending. Full-scale hyperparameter optimisation has not started.
+
+1. PREPARATION AND RECOVERY
+
+01. Project inspection and review                   COMPLETE
+02. Isolated environment setup                      COMPLETE
+03. Missing dependency installation                 COMPLETE
+04. ASSIST2012 dataset recovery                     COMPLETE
+05. Junyi dataset recovery                          COMPLETE
+06. EdNet-KT1 dataset recovery                      COMPLETE
+07. Dataset preprocessing and session stores        COMPLETE
+08. Dataset splits and integrity verification       COMPLETE
+09. Original Junyi and EdNet checkpoint protection  COMPLETE
+10. ASSIST2012 baseline reproduction                COMPLETE
+11. Zero-dropout result comparability checks        COMPLETE
+12. CPU tests and GPU smoke tests                   COMPLETE
+13. GPU memory and storage monitoring               COMPLETE
+14. Updated experimental execution plan             COMPLETE
+
+All 33 historical session-store file hashes and all nine ordered split
+target hashes matched. No manual downloads or access approvals are pending.
+
+2. DATASETS AND CHECKPOINTS
+
+ASSIST2012
+  Interactions           5,173,463
+  Test ROC-AUC           0.732993
+  Checkpoint             Newly reproduced and independently verified
+  Best epoch             23 of 28 completed
+  Validation ROC-AUC     0.756207
+  Test targets           901,241
+
+The original ASSIST2012 checkpoint could not be located. The separately
+trained reproduction matched the historical checkpoint SHA-256 and the
+complete metrics CSV byte for byte. Independent replay verified the
+validation and test target IDs and reproduced all test metrics exactly.
+
+Junyi
+  Interactions           14,660,217
+  Historical test AUC    0.797826
+  Checkpoint             Original preserved and SHA-256 verified
+  Full CUDA replay       Pending in the recovered environment
+
+EdNet-KT1
+  Interactions           81,940,867
+  Historical test AUC    0.769365
+  Checkpoint             Original preserved and SHA-256 verified
+  Full CUDA replay       Pending in the recovered environment
+
+3. MAIN RESEARCH TASKS
+
+01. Embedding dimension optimisation             PENDING
+02. Learning rate optimisation                   PENDING
+03. Dropout rate optimisation                    PARTIALLY COMPLETE
+04. Batch size optimisation                      PENDING
+05. Optuna-based hyperparameter optimisation     PENDING
+06. Memory retention analysis                    PENDING
+07. Model stability and reproducibility          PARTIALLY COMPLETE
+
+Dropout
+  Existing zero-dropout and default 0.10 results are available for all
+  three datasets. Additional dropout rates remain to be evaluated.
+
+Stability and reproducibility
+  ASSIST2012 baseline reproduction and independent replay passed.
+  Junyi and EdNet-KT1 full CUDA replays and broader stability checks
+  remain pending. Earlier CPU replays showed small discrepancies in some
+  threshold-based metrics despite close agreement on ROC-AUC.
+
+4. RESOURCES AND TESTS AT LAST VERIFICATION
+
+GPU                      NVIDIA H100 MIG 3g.40gb, 40,320 MiB
+Python                   3.12.3
+PyTorch                  Existing NVIDIA build retained
+CUDA                     13.4, working
+Optuna                   4.9.0 installed
+Scikit-learn             1.10.0 installed
+Pytest                   9.2.0 installed
+Workspace free space     Approximately 189 GiB
+Recovery files           Approximately 11 GiB
+CPU test suite           147 passed, one CUDA-only test skipped
+CUDA-enabled rerun       Eight passed, including the skipped test
+Real-data GPU smoke      Passed on all three datasets
+Highest sampled GPU use  38,670 of 40,320 MiB
+
+Three inherited CUPTI and CUTLASS dependency warnings remain. PyTorch
+recovered from three GPU allocation warnings during ASSIST2012 training.
+The run completed with the original settings. Keep GPU jobs sequential.
+
+5. RECOMMENDED NEXT STEPS
+
+01. Replay the Junyi and EdNet-KT1 checkpoints independently on CUDA.
+02. Prepare and test a validation-only tuning workflow.
+03. Optimise embedding dimension.
+04. Optimise learning rate.
+05. Optimise dropout using the existing 0.00 and 0.10 results.
+06. Optimise batch size.
+07. Run joint Optuna optimisation after approval.
+08. Analyse memory retention over different session histories.
+09. Complete stability and reproducibility analysis.
+
+The preliminary tuning estimate is 135 GPU-hours. This excludes replay,
+retention analysis and additional stability runs. Reassess after the
+first trials. Full-scale optimisation remains on hold as requested.
+
+6. FILE LOCATIONS
+
+Recovery root
+  /workspace/hitskt-recovery/
+
+Isolated environment
+  /workspace/hitskt-recovery/env/
+
+Verified session stores
+  /workspace/hitskt-recovery/assist2012/session_store/
+  /workspace/hitskt-recovery/junyi/session_store/
+  /workspace/hitskt-recovery/ednet_kt1/session_store/
+
+New ASSIST2012 reproduction
+  /workspace/hitskt-recovery/assist2012-reproduction/best_model.pt
+
+Original checkpoints relative to the project root
+  experiments/hitskt/junyi/full/best_model.pt
+  experiments/hitskt/ednet_kt1/full/best_model.pt
+
+Reports relative to the project root
+  reports/HITSKT_RECOVERY_2026-12-16.md
+  reports/HITSKT_OPTIMIZATION_PLAN_2026-12-16.md
+
+7. PRESERVATION
+
+Existing experimental results were preserved. No Lumen application
+files were modified. Nothing was pushed to GitHub.

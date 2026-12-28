@@ -1,0 +1,152 @@
+HiTSKT with Causal Linear Attention | Held-out test comparison | 28 December 2026
+Latest completed test evaluation from 26 December. The ongoing EdNet extension uses validation only.
+
+TEST ROC-AUC VERDICT
+ASSIST2012  Highest at 0.737570. Lead of 0.004577 over default HiTSKT and 0.003379 over the best ablation.
+Junyi       Highest at 0.798188. Lead of 0.000362 over default HiTSKT and 0.000041 over the best ablation.
+EdNet-KT1   Joint highest at 0.769365. The selected checkpoint is the historical default itself.
+            Its replay differs by +0.000000018 AUC. There is no distinct model improvement.
+
+The original project benchmark row is called HiTSKT default below. It already uses deterministic
+causal ELU+1 linear attention. A separate original-paper softmax HiTSKT result on these splits is
+pending on ASSIST2012 after CPU verification. It is queued behind EdNet. No corresponding Junyi
+or EdNet test is available. The ranking covers verified project results only. It cannot establish a win over that
+unmeasured architecture or attribute differences to replacing attention.
+
+HOW TO READ THE TABLES
+CLA selected = latest locked HiTSKT with Causal Linear Attention. Parameters are trainable counts.
+* marks the highest score in each column across all comparable rows, including verified ablations.
+Scores within 0.000001 are treated as tied. Deltas use unrounded values on the 0–1 scale, selected
+minus comparator. A positive delta favors the selected model. Ties are shown as zero.
+The primary baselines are DKT, DKVMN, SAKT, RKT and default HiTSKT. Ablations are shown separately.
+The first delta compares all metrics to the single highest-AUC baseline. The next two compare each
+metric with its own strongest competitor, first among primary baselines and then including ablations.
+Parameter count describes model size and is excluded from performance rankings.
+
+=======================================================================================================
+ASSIST2012  |  901,241 test targets  |  selected trial #7  |  best epoch 4
+=======================================================================================================
+Model                            ROC-AUC    Accuracy   Precision      Recall          F1      Trainable
+CLA selected                  0.7375700*  0.7254319*  0.7447128   0.9015247*  0.8156502*     84,014,081
+Primary baselines
+HiTSKT default                0.7329927   0.7197475   0.7587611*  0.8562938   0.8045825      84,014,081
+DKT                           0.7181508   0.7159805   0.7363874   0.9009927   0.8104162         101,642
+DKVMN                         0.7118747   0.7131622   0.7355009   0.8967636   0.8081661          97,301
+SAKT                          0.7110711   0.7099710   0.7455893   0.8645314   0.8006671      15,583,201
+RKT                           0.6981561   0.7092210   0.7399129   0.8765320   0.8024491       9,881,943
+HiTSKT ablations
+No position encoding          0.7341908   0.7205431   0.7584639   0.8586751   0.8054646      84,014,081
+Single head                   0.7330563   0.7199118   0.7586148   0.8569706   0.8047988      84,014,081
+No layer norm                 0.7328959   0.7231273   0.7469931   0.8907641   0.8125681      84,008,961
+No dropout                    0.7273915   0.7185093   0.7494007   0.8747106   0.8072214      84,014,081
+Without attention             0.6380633   0.6622324   0.7170548   0.8237124   0.7666920      40,428,545
+
+Difference                       ROC-AUC    Accuracy   Precision      Recall          F1
+vs HiTSKT default              +0.004577   +0.005684   -0.014048   +0.045231   +0.011068
+vs best primary per metric     +0.004577   +0.005684   -0.014048   +0.000532   +0.005234
+vs best incl. ablations        +0.003379   +0.002305   -0.014048   +0.000532   +0.003082
+Best primary baselines in column order  |  HiTSKT default / HiTSKT default / HiTSKT default / DKT / DKT
+Best competitors including ablations, in column order  |  No position encoding / No layer norm / HiTSKT default / DKT / No layer norm
+Highest non-HiTSKT AUC  |  DKT 0.7181508  |  selected difference +0.0194192
+
+=======================================================================================================
+Junyi  |  2,456,402 test targets  |  selected trial #2  |  best epoch 19
+=======================================================================================================
+Model                            ROC-AUC    Accuracy   Precision      Recall          F1      Trainable
+CLA selected                  0.7981882*  0.7557037*  0.7875561   0.8769498   0.8298524      17,062,401
+Primary baselines
+HiTSKT default                0.7978262   0.7555506   0.7850453   0.8815437   0.8305008       8,271,105
+RKT                           0.7912548   0.7523398   0.7789091   0.8872965   0.8295775       1,706,028
+SAKT                          0.7887962   0.7494702   0.7709668   0.8979819   0.8296411       2,917,101
+DKT                           0.7476841   0.7257261   0.7664082   0.8576723   0.8094760         424,434
+DKVMN                         0.7415785   0.7234760   0.7394883   0.9154544*  0.8181163         411,301
+HiTSKT ablations
+No layer norm                 0.7981472   0.7555514   0.7919423*  0.8682809   0.8283566       8,268,545
+No position encoding          0.7980193   0.7554537   0.7829970   0.8854101   0.8310603       8,271,105
+Single head                   0.7978904   0.7555188   0.7818213   0.8879018   0.8314918*      8,271,105
+No dropout                    0.7972557   0.7549281   0.7919013   0.8671136   0.8278025       8,271,105
+Without attention             0.7351785   0.7155551   0.7446768   0.8845855   0.8086240       3,739,521
+
+Difference                       ROC-AUC    Accuracy   Precision      Recall          F1
+vs HiTSKT default              +0.000362   +0.000153   +0.002511   -0.004594   -0.000648
+vs best primary per metric     +0.000362   +0.000153   +0.002511   -0.038505   -0.000648
+vs best incl. ablations        +0.000041   +0.000152   -0.004386   -0.038505   -0.001639
+Best primary baselines in column order  |  HiTSKT default / HiTSKT default / HiTSKT default / DKVMN / HiTSKT default
+Best competitors including ablations, in column order  |  No layer norm / No layer norm / No layer norm / DKVMN / Single head
+Highest non-HiTSKT AUC  |  RKT 0.7912548  |  selected difference +0.0069334
+
+=======================================================================================================
+EdNet-KT1  |  13,429,870 test targets  |  selected trial #0  |  best epoch 30
+=======================================================================================================
+Model                            ROC-AUC    Accuracy   Precision      Recall          F1      Trainable
+CLA selected                  0.7693649*  0.7388608   0.7639391*  0.8946138   0.8241287       5,074,433
+Primary baselines
+HiTSKT default                0.7693648*  0.7388606   0.7639387*  0.8946144   0.8241287       5,074,433
+SAKT                          0.7630079   0.7392808*  0.7565031   0.9124939   0.8272088*      1,668,401
+RKT                           0.7475470   0.7257950   0.7316373   0.9460949   0.8251595         995,207
+DKVMN                         0.6741060   0.6988752   0.7053462   0.9612754*  0.8136603         404,801
+DKT (incomplete)                     N/A         N/A         N/A         N/A         N/A        417,752
+HiTSKT ablations
+No dropout                    0.7690228   0.7387500   0.7624678   0.8976610   0.8245596       5,074,433
+
+Difference                       ROC-AUC    Accuracy   Precision      Recall          F1
+vs HiTSKT default               0.000000    0.000000    0.000000    0.000000    0.000000
+vs best primary per metric      0.000000   -0.000420    0.000000   -0.066662   -0.003080
+vs best incl. ablations         0.000000   -0.000420    0.000000   -0.066662   -0.003080
+Best primary baselines in column order  |  HiTSKT default / SAKT / HiTSKT default / DKVMN / SAKT
+Best competitors including ablations, in column order  |  HiTSKT default / SAKT / HiTSKT default / DKVMN / SAKT
+Highest non-HiTSKT AUC  |  SAKT 0.7630079  |  selected difference +0.0063570
+
+INTERPRETATION AND VERIFICATION
+
+ASSIST2012 gains recall and F1 over the default while losing precision. Junyi's AUC lead over
+the no-layer-norm ablation is only 0.000041. The single-head ablation leads Junyi F1. On EdNet,
+SAKT leads accuracy and F1, and DKVMN leads recall. AUC leadership does not imply a sweep of
+the threshold metrics. These are point estimates from seed 42, with no significance claim.
+
+The comparisons use the project's chronological within-student, retrospective correctness task.
+Within each dataset the models share held-out targets and a probability threshold of 0.5.
+The checkpoint criterion was validation ROC-AUC. Model inputs and training budgets differ.
+DKT and DKVMN use up to 199 prior interactions, SAKT 99, RKT 49 and HiTSKT 15 prior sessions.
+The comparisons do not establish performance on unseen students or under real-time response
+availability. The compared configurations differ in more than attention.
+
+I matched each completed primary row to its _SUCCESS marker, final_results.json, benchmark
+CSV, test count, threshold, seed and trainable count. Existing independent_evaluation.json
+files also agree for all five ASSIST2012 rows and EdNet DKVMN, SAKT and HiTSKT. Junyi and
+EdNet RKT are included as verified recorded results. These checks do not imply that every
+model was independently rerun. Each included ablation has matching stored and replay metrics.
+
+The latest selected scores match the held-out CSV and per-dataset JSON. The selected model
+files match the hashes in the locks. ASSIST2012 and Junyi parameter counts come from the
+corresponding training result.json (parameters with requires_grad). EdNet uses the same
+checkpoint as default HiTSKT, confirmed by hash. Its six test metrics agree within 1e-6.
+
+For Junyi default HiTSKT the later CUDA replay agreed on AUC within 4.74e-9, but accuracy,
+precision, recall and F1 differed from the stored values by 1.87e-6 to 5.39e-6. This table
+uses the original recorded row consistently. The threshold differences remain unresolved
+and do not change the overall winning model for any displayed performance metric.
+
+MISSING OR EXCLUDED EVIDENCE
+
+* Original-paper HiTSKT has no separate verified same-protocol test row on any of these splits.
+  The project default is the historical version of the same linear-attention model family.
+  The “without attention” ablation bypasses attention and cannot stand in for original HiTSKT.
+* EdNet DKT has a saved configuration and partial training, with no completed test result.
+  Four EdNet ablations lack verified tests (no position encoding, single head, without
+  attention and no layer norm). No validation score is substituted for a missing test.
+* No comparable full test records were found for the AKT, ATKT or HawkesKT source files.
+  Junyi GMM/forest and weak-topic rankings evaluate student-skill recommendations. Reduced
+  EdNet/Riiid data, synthetic Lumen examples, fixtures and smoke tests are excluded. No
+  simulated scores are used. The ongoing EdNet Optuna extension has no new held-out scores.
+
+EVIDENCE PATHS (relative to the project root unless absolute)
+
+reports/linear-joint/final/{heldout.csv,results.csv,<dataset>-heldout.json,<dataset>-locked.json}
+/workspace/hitskt-recovery/cla-width/{assist2012-lr-0.001,junyi-width-256}/result.json
+reports/combined_benchmark_results.csv
+experiments/<model>/<dataset>/full/{config.json,final_results.json,independent_evaluation.json}
+report_graphs/ablation/{ablation_results.csv,ablation_report.md,evidence/<dataset>/<variant>/}
+reports/ASSIST2012_EXPERIMENT_REPORT.md and reports/HITSKT_SUPERVISOR_BRIEF.md
+reports/supervisor_verification/baseline_context_correction.json
+reports/linear-stage/results/replays.csv and reports/linear-width/junyi-discrepancy.md

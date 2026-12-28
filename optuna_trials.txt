@@ -1,0 +1,113 @@
+HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:09:11 UTC
+2/10 additional attempts finished | 12/20 EdNet attempts overall
+Trial numbers 14 and above belong to the extension. Original tables follow below.
+EXT marks the highest completed extension AUC. Reference #0 remains locked.
+Total duration includes any resumed history. Count each resume chain once.
+Rank Trial  Origin     Dim            Learning rate           Dropout rate   Cap     Best AUC      Val BCE   Best ep  Total ep    Seconds  Status       Resume ID
+EXT     14  Extension  128   0.00019397567586865248    0.09019980899231435    64  0.767417193  0.519968788        16        21  45120.827  Complete     -
+        15  Extension  128   2.7205893316249147e-05     0.1351314233881978    64  0.760768828  0.525399679        10        10  21389.311  Pruned       -
+        16  Extension   64   0.00017234637669372198    0.03882528922287032    64  0.758401717  0.527549201         2         2   2528.333  Running      -
+
+--- PRIOR STUDIES | Original ranking before extension ---
+HiTSKT with Causal Linear Attention | Joint Optuna studies | 2026-12-26 15:26:20 UTC
+
+Final report | 50 distinct new attempts, 17 historical imports and one interrupted predecessor.
+All three BEST rows were locked before held-out evaluation. See reports/linear-joint/final/results.csv.
+
+BEST marks the highest completed validation ROC-AUC including eligible imports.
+NEW marks the best new completed configuration. Dim is embedding width. Cap limits training batch size.
+BCE is measured at the best AUC epoch. Seconds cover recorded epochs or original historical runtime.
+EdNet #6 continues #5 from epoch 1. Resume durations and epochs include earlier work. Count each chain once.
+The runner marks the old SQLite entry FAIL on recovery. The table identifies #5 as interrupted.
+
+ASSIST2012 | 29 Optuna records
+Rank Trial  Origin     Dim            Learning rate           Dropout rate   Cap     Best AUC      Val BCE   Best ep  Total ep    Seconds  Status       Resume ID
+         0  Imported   256                    5e-05                    0.1    64  0.756207061  0.533100860        23        28   8411.004  Complete     -
+         1  Imported   256                    5e-05                    0.0    64  0.751845580  0.543561466        20        25   5414.504  Complete     -
+         2  Imported   128                    5e-05                    0.1    64  0.754481021  0.537368471        38        43   5406.309  Complete     -
+         3  Imported    32                    5e-05                    0.1    64  0.751652343  0.539602354        80        85   7982.288  Complete     -
+         4  Imported    64                    5e-05                    0.1    64  0.753046832  0.537693320        52        57   5578.908  Complete     -
+         5  Imported   256                   0.0001                    0.1    64  0.757443361  0.530332210        12        17   5861.634  Complete     -
+         6  Imported   256                   0.0005                    0.1    64  0.759316850  0.531562161         7        12   3884.277  Complete     -
+BEST     7  Imported   256                    0.001                    0.1    64  0.760073297  0.526233134         4         9   2167.925  Complete     -
+         8  Imported   256                    0.005                    0.1    64  0.727562250  0.549238158         4         9   3135.169  Complete     -
+         9  New        128   1.0557552911009994e-05     0.4097097092097833   128  0.708226226  0.559461486        12        12   1322.309  Pruned       -
+        10  New         64     0.004812793071425802    0.39977759053616246    32  0.681870009  0.581934083         4         9   1195.127  Complete     -
+        11  New        256    0.0008524524494131753    0.23438431325824044    16  0.757089035  0.528520377         3         8   2909.684  Complete     -
+        12  New         32    0.0007208902941998804    0.22616838162833297   128  0.754782407  0.543001045        11        16   1293.087  Complete     -
+        13  New        256    0.0006225605578157071    0.20679590707936776    32  0.758539409  0.529225470         5        10   2722.702  Complete     -
+        14  New        256   0.00030960879137369244   0.029051456937496237    16  0.757543947  0.527724529         5        10   3641.916  Complete     -
+        15  New        256    0.0018015964266190625    0.17868570191278285    64  0.745323461  0.548458912        12        12   2858.928  Pruned       -
+        16  New         32   0.00023715981818395467      0.307662813220415    32  0.754041713  0.543126758        24        29   3638.517  Complete     -
+        17  New         64    0.0013435343449444306    0.16465254767896348    16  0.758734946  0.525383031         4         9   1945.146  Complete     -
+        18  New        128   0.00022842051707018594    0.29709786146943395   128  0.758304560  0.535566150        14        19   2093.290  Complete     -
+        19  New        256    0.0024415582042401954    0.48410926498527085    64  0.735852251  0.549833061         3         8   1747.794  Complete     -
+        20  New        256   0.00011741456898138555    0.04735208032111674    64  0.758170471  0.530423657        12        17   3731.085  Complete     -
+        21  New         64    0.0014244420562959776     0.1610672885983703    16  0.759017491  0.525224824         4         9   1981.256  Complete     -
+        22  New         64    0.0005078608875071321     0.1552642737487729    16  0.756731485  0.532765745         7        12   2656.962  Complete     -
+        23  New         64    0.0012190609141286295     0.1476512813156511    16  0.759097858  0.524971716         4         9   2059.145  Complete     -
+        24  New         64   0.00037098336716166194    0.05561098796436578    16  0.755836149  0.532041321         9        14   3063.178  Complete     -
+        25  New         64      0.00227922347425222     0.1385448193467242    16  0.757921809  0.526318673         4         9   1970.878  Complete     -
+        26  New        128    0.0010276297227196202    0.27046380226563715    32  0.759785032  0.530727564         5        10   1586.474  Complete     -
+NEW     27  New        128    0.0009817310280068512     0.2657330474693054    32  0.759906210  0.531061329         5        10   1579.735  Complete     -
+        28  New        128    0.0030243625481081514    0.27574628315257277    32  0.754775220  0.529246049         4         9   1458.534  Complete     -
+
+Junyi | 25 Optuna records
+Rank Trial  Origin     Dim            Learning rate           Dropout rate   Cap     Best AUC      Val BCE   Best ep  Total ep    Seconds  Status       Resume ID
+         0  Imported   128                    5e-05                    0.1    64  0.800850720  0.488861518        32        37  14088.525  Complete     -
+         1  Imported   128                    5e-05                    0.0    64  0.800176999  0.489986367        24        29   9765.909  Complete     -
+BEST     2  Imported   256                    5e-05                    0.1    64  0.801096211  0.488831852        19        24  25367.328  Complete     -
+         3  Imported    32                    5e-05                    0.1    64  0.799992239  0.489804766        48        50   9276.971  Complete     -
+         4  Imported    64                    5e-05                    0.1    64  0.800780031  0.489231374        48        50  10627.348  Complete     -
+         5  New        256    0.0021756876584915386    0.43401528453973304   128  0.794699886  0.495437709         3         8   8330.140  Complete     -
+         6  New        256    0.0009737885201914352     0.3776079477049613    32  0.797412162  0.496109944         4         9   9591.087  Complete     -
+         7  New        256   1.0315168770283927e-05     0.2977462041157919    16  0.791908575  0.499012721        10        10  11322.781  Pruned       -
+         8  New         32   0.00043996600232584874     0.2651842244431044    16  0.798980308  0.492334216         8        13   4604.596  Complete     -
+         9  New         64   0.00026575437702977154    0.48766314478402906    32  0.799040446  0.493112733        14        17   5402.825  Pruned       -
+        10  New        256     0.004812793071425802      0.225331868762448   128  0.734266800  0.549089668         2         7   7392.876  Complete     -
+        11  New        128   1.5007498739176875e-05     0.1377758185962313    64  0.782418923  0.506887389        10        10   6483.119  Pruned       -
+        12  New        128   0.00014582392598015955   0.005951838348950841    64  0.800549265  0.489421486        14        19   8852.876  Complete     -
+        13  New        128    0.0001036157434995987    0.16277619283065914    64  0.801034777  0.488884824        19        24  10919.753  Complete     -
+        14  New        128   0.00012875010311203905    0.18578205997732966    64  0.800924277  0.489169965        19        24   9019.871  Complete     -
+        15  New        256    2.069517133408833e-05    0.16939745557146024    64  0.795962335  0.494165074        10        10   9301.465  Pruned       -
+        16  New         32    0.0001245422345000866   0.055449363516448386    32  0.797374627  0.493183360        10        10   2071.955  Pruned       -
+        17  New         64     0.000380720148368421     0.3212121324115231    16  0.799497968  0.492117670         9        14   4894.466  Complete     -
+        18  New        128    8.550489116203135e-05    0.21963933093943003   128  0.801036783  0.488770663        23        28   9302.491  Complete     -
+        19  New        256    2.512196824844806e-05    0.23740274789621946   128  0.796509705  0.493656484        10        10   9254.154  Pruned       -
+        20  New        128    0.0007735274679692176     0.3256272033599985   128  0.799219168  0.492281027         7        12   3986.184  Complete     -
+NEW     21  New        128     9.22389581950525e-05    0.19503053818209143   128  0.801057869  0.488711807        23        28   9313.577  Complete     -
+        22  New        128    8.068584815793313e-05    0.21254979421822234   128  0.800115641  0.489750013        14        14   4685.408  Pruned       -
+        23  New        128    2.852214980993059e-05     0.1314457655614807   128  0.792099774  0.498006655        10        10   3339.016  Pruned       -
+        24  New        128   0.00022909351472301804    0.05561098796436578   128  0.800693074  0.489297222         9        14   4648.184  Complete     -
+
+EdNet-KT1 | 14 Optuna records
+Rank Trial  Origin     Dim            Learning rate           Dropout rate   Cap     Best AUC      Val BCE   Best ep  Total ep    Seconds  Status       Resume ID
+BEST     0  Imported   128                    8e-05                    0.1    64  0.768176953  0.519279229        30        35  83399.669  Complete     -
+         1  Imported   128                    8e-05                    0.0    64  0.767791857  0.519556982        23        28  59634.490  Complete     -
+         2  Imported    32                    8e-05                    0.1    64  0.765791606  0.521192061        38        40  42104.716  Complete     -
+         3  New         64     0.004642301579413946     0.4810347116768163    32  0.751238726  0.534654345         1         6   8365.005  Complete     -
+         4  New        128   1.4055942139443036e-05     0.2581049372983542    16  0.758836242  0.527473109        10        10  27703.571  Pruned       -
+         5  New        128     0.002887415029920417     0.3492415942714529   128  0.751862769  0.533691404         1         1   2345.811  Interrupted  -
+         6  New        128     0.002887415029920417     0.3492415942714529   128  0.751862769  0.533691404         1         6  12978.373  Complete     5
+         7  New         64     0.000597687689591673    0.19845404451865908    64  0.763915503  0.524142435        10        10  12710.136  Pruned       -
+         8  New         32   1.0373981922736321e-05     0.4365896945258403    16  0.749257093  0.535243346        10        10  16468.990  Pruned       -
+         9  New        128   0.00041625715431025664   0.007810198172970462   128  0.766814209  0.520458248        12        15  32022.224  Pruned       -
+        10  New        128    5.125369634766324e-05    0.18584446182452088    32  0.762670163  0.524113337        10        10  22824.246  Pruned       -
+        11  New         32    0.0005658044367617373    0.33521453631416187    64  0.760050166  0.527149791         4         9   9452.242  Complete     -
+NEW     12  New        128   0.00010086276762296088  0.0027961511033637917    64  0.767708592  0.519780154        16        21  45219.583  Complete     -
+        13  New        128    3.454682859892573e-05    0.08517284434656916    64  0.761691478  0.524580820        10        10  21535.742  Pruned       -
+
+Appendix | ASSIST2012 pilot | Two-epoch limit, excluded from joint rankings | 5 records
+---------------------------------------------------------------------------------------
+Rank   Trial  Origin    Dim  Learning rate  Dropout rate  Max batch     Best AUC      Val BCE  Best ep  Total ep  Time (s)  Status
+-----  -----  --------  ---  -------------  ------------  ---------  -----------  -----------  -------  --------  --------  ---------
+           0  Imported  256          5e-05           0.1         64  0.716098705  0.554862203        2         2       N/A  Completed
+           1  Imported  256          5e-05           0.0         64  0.717288024  0.554077365        2         2   434.948  Completed
+Pilot      2  New        64         0.0005           0.1         32  0.736258826  0.546984942        2         2   290.556  Completed
+           3  New        64         0.0005           0.1         32          N/A          N/A      N/A         0       N/A  Pruned
+           4  New        64         0.0005           0.2         32  0.735630887  0.547658801        2         2   274.511  Completed
+
+Pilot #0 lacks per-epoch timing. Pilot #1 sums training and validation times for the first two epochs.
+Pilot #3 duplicated #2 and was pruned before training. N/A indicates unavailable data.
+Sources include /workspace/hitskt-recovery/cla-joint-resumed/<dataset>/study.db and linked result.json and metrics.csv files.
+Original pilot database in /workspace/hitskt-recovery/cla-stage/optuna-assist2012/.
