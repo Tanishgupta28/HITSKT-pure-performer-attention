@@ -6,7 +6,7 @@
 
 **Consolidated hyperparameter tuning table** · [Excel](hyperparameter_tables/hyperparameter_tuning.xlsx) · [LaTeX](hyperparameter_tables/hyperparameter_tuning.tex) · [PDF](hyperparameter_tables/hyperparameter_tuning.pdf) · [PNG](hyperparameter_tables/hyperparameter_tuning.png)
 
-The table groups trials by dataset and bolds the highest validation ROC-AUC among completed full-study trials, including eligible imports. The EdNet-KT1 leader is provisional while its validation extension runs. The [table notes](hyperparameter_tables/README.md) explain pilots, interrupted trials and reproducibility. The five earlier tables remain available.
+The 28 December 2026 snapshot at 06:12 UTC contains 73 rows covering 72 distinct configurations. EdNet-KT1 trial 6 resumed trial 5. The table groups trials by dataset and bolds the highest validation ROC-AUC among completed full-study trials, including eligible imports. The EdNet-KT1 leader is provisional while its validation extension runs. The [table notes](hyperparameter_tables/README.md) explain pilots, interrupted trials and reproducibility. The five earlier tables remain available.
 
 The full studies selected configurations by validation ROC-AUC. Each of the three winners came from a previous controlled run or the historical default. The [held-out metrics](reports/linear-joint/final/heldout.csv) use the checkpoints locked on 26 December.
 

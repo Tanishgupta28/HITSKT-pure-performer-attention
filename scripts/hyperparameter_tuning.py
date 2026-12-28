@@ -1,6 +1,7 @@
 """Publish one CLA tuning table from the exported study histories, without training."""
 
 import argparse
+from datetime import datetime
 import json
 import sqlite3
 import subprocess
@@ -334,8 +335,16 @@ def main():
         raise RuntimeError(
             "Run with Python assertions enabled for evidence verification."
         )
+    report = JOINT / "ednet-extension/report.txt"
+    heading = report.read_text().splitlines()[0]
+    snapshot = datetime.strptime(heading.rsplit(" | ", 1)[1], "%Y-%m-%d %H:%M:%S UTC")
     groups = records(args.verify_live)
+    if report.read_text().splitlines()[0] != heading:
+        raise RuntimeError(
+            "The EdNet export changed during verification. Refresh the table again."
+        )
     notes = [
+        f"Study snapshot on {snapshot:%d %B %Y at %H:%M UTC}. "
         "Bold rows have the highest validation ROC-AUC among completed full-study trials. Provisional denotes an ongoing study.",
         "P2 and P4 are two-epoch pilots.",
         "EdNet-KT1 trial 6 resumed trial 5. Pilot, pruned and unfinished trials show their best observed scores and are ineligible for selection.",

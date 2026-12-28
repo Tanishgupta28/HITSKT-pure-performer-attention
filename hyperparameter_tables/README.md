@@ -4,7 +4,7 @@
 
 [Excel worksheet](hyperparameter_tuning.xlsx) · [LaTeX longtable](hyperparameter_tuning.tex) · [Three-page PDF](hyperparameter_tuning.pdf) · [Continuous PNG](hyperparameter_tuning.png)
 
-The 28 December snapshot covers 71 joint-study records, including 17 imported runs, and two additional measured pilot configurations. Full-study trial numbers are local to each dataset. Only completed full-study rows compete for the highest validation ROC-AUC. The bold EdNet-KT1 row is provisional during the extension. Held-out scores play no part in the ranking.
+The 28 December 2026 snapshot at 06:12 UTC covers 71 joint-study records, including 17 imported runs, and two additional measured pilot configurations. Full-study trial numbers are local to each dataset. Only completed full-study rows compete for the highest validation ROC-AUC. The bold EdNet-KT1 row is provisional during the extension. Held-out scores play no part in the ranking. At this snapshot EdNet-KT1 trial 16 is running, with a best validation ROC-AUC of 0.761625481 through five saved epochs.
 
 - ASSIST2012 P2 and P4 are distinct configurations from the [two-epoch pilot](../reports/linear-stage/results/optuna-assist2012.json). Pilot references 0 and 1 repeat the full-study imports. The duplicate pilot proposal 3 was skipped before evaluation.
 - EdNet-KT1 trial 6 resumed interrupted trial 5. Both records are shown for traceability. Count them as one configuration. Running and pruned rows show the highest saved validation score through the indicated snapshot.
