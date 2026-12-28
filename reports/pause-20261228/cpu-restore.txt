@@ -1,0 +1,19 @@
+DB cla-joint/assist2012/study.db [('COMPLETE', 17), ('PRUNED', 2)]
+DB cla-joint/ednet_kt1/study.db [('COMPLETE', 4), ('PRUNED', 1), ('RUNNING', 1)]
+DB cla-joint/junyi/study.db [('COMPLETE', 12), ('PRUNED', 3)]
+DB cla-joint-resumed/assist2012/study.db [('COMPLETE', 27), ('PRUNED', 2)]
+DB cla-joint-resumed/ednet-extension/before/study.db [('COMPLETE', 7), ('FAIL', 1), ('PRUNED', 6)]
+DB cla-joint-resumed/ednet_kt1/study.db [('COMPLETE', 8), ('FAIL', 2), ('PRUNED', 8), ('WAITING', 1)]
+tail [(18, 'WAITING', 19), (17, 'FAIL', 18), (16, 'PRUNED', 17), (15, 'PRUNED', 16)]
+next [(18, 'resume_id', '17')]
+params [(18, 'fixed_params', '{"width": 128, "learning_rate": 0.00022811356989220293, "dropout": 0.16465254767896348, "maximum_batch_size": 32}')]
+DB cla-joint-resumed/junyi/study.db [('COMPLETE', 17), ('PRUNED', 8)]
+DB cla-stage/optuna-assist2012/study.db [('COMPLETE', 4), ('PRUNED', 1)]
+DB joint-before-resume-20261223/assist2012/study.db [('COMPLETE', 17), ('PRUNED', 2)]
+DB joint-before-resume-20261223/ednet_kt1/study.db [('COMPLETE', 4), ('PRUNED', 1), ('RUNNING', 1)]
+DB joint-before-resume-20261223/junyi/study.db [('COMPLETE', 12), ('PRUNED', 3)]
+RESTORED INTERRUPTED 11 10 0.766622923623101 1 False 61 16
+best.pt 05550a3d383eea90fcccbdfa1ed971495831a95b1e82dc67f5b81c14696a2473
+last.pt 41485602cdf632eaa58dffc558d90a167415bea9aa8a50c98136bb05d584979a
+No optimizer step, training, evaluation or CUDA access.
+Disposable copy selected waiting trial 18, resume_id 17. Parameters and 11 prior scores match. Next epoch 12.

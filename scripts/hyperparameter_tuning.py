@@ -69,6 +69,28 @@ def verify(directory, rows, heads, pilot=False):
             ):
                 choices = json.loads(dist)["attributes"].get("choices")
                 params[k] = choices[int(x)] if choices else x
+            if state == "WAITING":
+                # A queued continuation has no sampled parameters or scores yet.
+                rid = r["resume_id"]
+                assert rid is not None and not params and not steps
+                fixed = json.loads(
+                    db.execute(
+                        "SELECT value_json FROM trial_system_attributes WHERE trial_id=? AND key='fixed_params'",
+                        (tid,),
+                    ).fetchone()[0]
+                )
+                source = next(item for item in rows if item["trial"] == rid)
+                assert fixed == {k: source[k] for k in PARAMS}
+                assert (
+                    json.loads(
+                        db.execute(
+                            "SELECT value_json FROM trial_user_attributes WHERE trial_id=? AND key='resume_id'",
+                            (tid,),
+                        ).fetchone()[0]
+                    )
+                    == rid
+                )
+                continue
             assert params == {k: r[k] for k in PARAMS}
             attrs = dict(
                 db.execute(

@@ -24,15 +24,10 @@ ONGOING AND PENDING AT PUBLICATION
 The second EdNet block is validation-only. The live section below gives the
 latest saved progress. No new held-out score or change to the lock is planned.
 The original softmax HiTSKT ASSIST2012 job passed CPU checks for 3,353,476
-training and 918,746 validation targets. It is queued behind EdNet. No official
-training or test score is available yet. After evaluation, verify the checkpoint,
-coverage and epochs, refresh the comparisons and tables, and publish a follow-up.
-No original runs on Junyi or EdNet are recorded. GitHub publication is blocked
-by missing Git credentials and denied connector write access.
-A local follow-up checks both completion markers every five minutes, then
-verifies the outputs, updates the reports, commits and attempts a normal push.
-It requires the same checkout and a running host. See publication.log under
-/workspace/hitskt-recovery/original-assist2012/ for the outcome.
+training and 918,746 validation targets. Its waiting launcher and automatic
+publication were stopped on 28 December before any training. No original
+test score is available. Use HITSKT_RESUME_GUIDE.md to check current state
+before launching any follow-up. No original Junyi or EdNet runs are recorded.
 
 INTERRUPTIONS AND LIMITATIONS
 EdNet #5 was interrupted by stale filesystem locks. #6 resumed from epoch 1

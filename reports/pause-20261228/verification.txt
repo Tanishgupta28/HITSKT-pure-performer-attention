@@ -1,0 +1,28 @@
+HiTSKT pause checks | 2026-12-28 UTC
+
+The frozen state covers the project checkout and hitskt-recovery. The copy
+predates the pause documentation. The post-pause Git bundle is separate.
+Two fresh CPU-only extractions of 12 encrypted groups matched the manifest
+for 10,759 regular files and 29 symbolic links. Link hashes use the bytes
+of the stored target. Git fsck passed for the extracted project.
+All 11 SQLite integrity checks returned ok with no foreign-key violations.
+All 155 checkpoint state dictionaries loaded on CPU and had finite model
+tensors. The 70 last-state files passed resume checks for optimizer state
+and saved CUDA RNG data. Checked last.pt histories against result.json and
+the early stopping rule. All three evaluation locks matched their weights.
+
+Parsed 530 research JSONs and checked 157 populated CSVs, 212 PNGs, 42 PDFs
+and 9 XLSX files in the original snapshot. A tenth workbook, the new paused
+table, was independently checked against all 540 fields of 54 started
+trials. The historical zero-byte file below has no header or epochs.
+experiments/dkvmn/assist2017/aborted_sequential_pre_epoch_20260910/metrics.csv
+The original zero length was preserved. No empty scores were invented.
+
+cpu-restore.txt and split-checks.txt record the disposable-copy tests.
+The six complete groups with verified Drive digests (protocol, active,
+stores, winners, environment, pilot) were separately extracted from
+matching local parts. The same CPU and split checks passed. Each remote
+part was verified against the Drive SHA-256, size and private folder.
+This is a digest comparison with tested local bytes. No remote byte
+redownload, GPU step, held-out evaluation or original training occurred.
+See archive-parts.csv for coverage. Only fully received groups are usable.

@@ -1,6 +1,6 @@
 # HiTSKT research release
 
-The [current status](../../status.txt) and [trial ledger](../../optuna_trials.txt) include a dated archive. For progress use the first section of each file. Earlier plans and interim reports preserve the decisions and resource limits at the time.
+**Pause on 28 December at 14:59 UTC.** The [resume guide](../../HITSKT_RESUME_GUIDE.md), [current status](../../status.txt) and [trial ledger](../../optuna_trials.txt) supersede earlier instructions and publication snapshots. No automatic launchers remain. Keep the workspace intact.
 
 ## Evidence map
 
@@ -18,7 +18,7 @@ The [current status](../../status.txt) and [trial ledger](../../optuna_trials.tx
 
 The 26 December test lock covers 50 new attempts across three datasets, with 17 separate imports. The 20/20/10 attempts produced 18/12/4 completed fits and 2/8/6 prunes. The imported winners were ASSIST2012 LR 0.001, Junyi width 256 and the unchanged EdNet default. All use seed 42. Test ROC-AUC increased by 0.004577 and 0.000362 on ASSIST2012 and Junyi. EdNet reproduced the same checkpoint within tolerance. This comparison measures selection over earlier experiments. The controlled studies left EdNet width 64 and ASSIST2012 LR 0.00001 untested in isolation. EdNet width 256 exceeded GPU memory.
 
-The extension adds ten validation-only EdNet attempts. At the 28 December snapshot #14 completed with ROC-AUC 0.7674172, #15 was pruned and #16 was running. This brings the EdNet counts to five complete, seven pruned and eight pending including the active trial. Neither #14 nor the initial new leader #12 (0.7677086) surpassed locked #0 (0.7681770). The [original ASSIST2012 baseline](../original-hitskt-assist2012) passed preflight and waits in a separate queue for EdNet to finish. There is no test score yet.
+The validation-only extension closed three further EdNet attempts. #14 reached 0.7674172 and #15 and #16 were pruned. #17 saved epoch 11 and #18 is queued in SQLite to continue it. Overall EdNet has five complete, eight pruned and seven remaining. The [original baseline](../original-hitskt-assist2012) passed preflight and has no training or test score.
 
 Initial full-fit fANOVA used completed new trials only. Dropout (45.6%) and learning rate (43.8%) led ASSIST2012. Learning rate led Junyi (61.6%). Four EdNet fits fell below the ten-fit threshold. Epoch-six importance includes later prunes and measures early performance. All importance estimates are exploratory. The [Junyi replay discrepancy](../linear-width/junyi-discrepancy.md) remains unresolved for threshold metrics.
 

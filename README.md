@@ -2,11 +2,13 @@
 
 ## HiTSKT with Causal Linear Attention · 28 December 2026
 
+**Research paused at 14:59 UTC.** The GPU is free for LightSAKT. Read the [resume guide](HITSKT_RESUME_GUIDE.md) before running any commands. The [pause table](reports/pause-20261228/optuna_only_tuning.pdf) and [backup manifest](BACKUP_MANIFEST.csv) accompany this snapshot. Preserve both workspace trees until the independent backup is complete.
+
 [Project status](status.txt) · [Reproduction and recovery guide](reports/research-release/README.md) · [Paper tables](hyperparameter_tables/README.md) · [Model comparison](model_comparison.xlsx) · [Optuna ledger](optuna_trials.txt)
 
 **Consolidated hyperparameter tuning table** · [Excel](hyperparameter_tables/hyperparameter_tuning.xlsx) · [LaTeX](hyperparameter_tables/hyperparameter_tuning.tex) · [PDF](hyperparameter_tables/hyperparameter_tuning.pdf) · [PNG](hyperparameter_tables/hyperparameter_tuning.png)
 
-The 28 December 2026 snapshot at 06:12 UTC contains 73 rows covering 72 distinct configurations. EdNet-KT1 trial 6 resumed trial 5. The table groups trials by dataset and bolds the highest validation ROC-AUC among completed full-study trials, including eligible imports. The EdNet-KT1 leader is provisional while its validation extension runs. The [table notes](hyperparameter_tables/README.md) explain pilots, interrupted trials and reproducibility. The five earlier tables remain available.
+The 28 December 2026 snapshot at 06:12 UTC contains 73 rows covering 72 distinct configurations. EdNet-KT1 trial 6 resumed trial 5. The table groups trials by dataset and bolds the highest validation ROC-AUC among completed full-study trials, including eligible imports. The EdNet-KT1 validation extension is paused. The [table notes](hyperparameter_tables/README.md) explain pilots, interrupted trials and reproducibility. The five earlier tables remain available.
 
 The full studies selected configurations by validation ROC-AUC. Each of the three winners came from a previous controlled run or the historical default. The [held-out metrics](reports/linear-joint/final/heldout.csv) use the checkpoints locked on 26 December.
 
@@ -16,7 +18,7 @@ The full studies selected configurations by validation ROC-AUC. Each of the thre
 | Junyi | 2 | 256 | 0.00005 | 0.8010962 | 0.7981882 | 0.7978262 |
 | EdNet-KT1 | 0 | 128 | 0.00008 | 0.7681770 | 0.7693649 | 0.7693648 |
 
-Both default and selected models use [causal linear attention](ktbench/models/hitskt.py). EdNet uses the same weights for both rows. The [official softmax HiTSKT comparison](reports/original-hitskt-assist2012/README.md) passed CPU verification and is queued behind the [validation-only EdNet extension](reports/linear-joint/ednet-extension/report.txt). At this snapshot 12 of 20 EdNet attempts have finished. The official test remains pending.
+Both default and selected models use [causal linear attention](ktbench/models/hitskt.py). EdNet uses the same weights for both rows. The [official softmax HiTSKT comparison](reports/original-hitskt-assist2012/README.md) passed CPU verification. Its launcher was stopped before training. The [validation-only EdNet extension](reports/linear-joint/ednet-extension/report.txt) closed 13 of 20 overall attempts. Trial 18 will resume 17 at epoch 12. The official test remains pending.
 
 The [research guide](reports/research-release/README.md) indexes preprocessing, training, search, plots, limitations and the [checkpoint manifest](reports/research-release/checkpoints.csv). Rebuild the five tables from exported evidence with Python 3.12, Matplotlib and XlsxWriter.
 
