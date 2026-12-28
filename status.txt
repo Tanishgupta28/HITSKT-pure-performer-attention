@@ -45,12 +45,12 @@ EdNet DKT and four EdNet ablations have no verified full test score. Estimates
 use one seed. Early-epoch importance and full-fit importance answer different
 questions. No significance or attention-only effect is established.
 
-HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:09:11 UTC
+HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:30:12 UTC
 
 In progress | 2/10 additional attempts finished | 12/20 EdNet attempts overall
-Extension outcomes: 1 complete, 1 pruned, 0 OOM. Recorded epoch hours 19.18.
+Extension outcomes: 1 complete, 1 pruned, 0 OOM. Recorded epoch hours 19.53.
 Remaining additional attempts 8, counting any active attempt once.
-SQLite RUNNING #16 | saved epochs 2 | best validation AUC 0.758401717
+SQLite RUNNING #16 | saved epochs 3 | best validation AUC 0.759943077
 
 VALIDATION ROC-AUC | Completed trials only
 Previously locked selection (unchanged)  #0  AUC 0.768176953  BCE 0.519279229  epoch 30/35
@@ -75,7 +75,7 @@ each TPE invocation is 42 plus the prior record count, as in the initial study.
 Study /workspace/hitskt-recovery/cla-joint-resumed/ednet_kt1/study.db
 Queue, train and resource logs /workspace/hitskt-recovery/cla-joint-resumed/ednet-extension/
 Extension outputs reports/linear-joint/ednet-extension/
-Free storage 97.95 GiB. Original EdNet checkpoint and evaluation lock preserved.
+Free storage 97.90 GiB. Original EdNet checkpoint and evaluation lock preserved.
 
 CONTROLS | Run from the project root
 Monitor    bash scripts/ednet_extension.sh status

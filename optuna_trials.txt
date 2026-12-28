@@ -1,4 +1,4 @@
-HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:09:11 UTC
+HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:30:12 UTC
 2/10 additional attempts finished | 12/20 EdNet attempts overall
 Trial numbers 14 and above belong to the extension. Original tables follow below.
 EXT marks the highest completed extension AUC. Reference #0 remains locked.
@@ -6,7 +6,7 @@ Total duration includes any resumed history. Count each resume chain once.
 Rank Trial  Origin     Dim            Learning rate           Dropout rate   Cap     Best AUC      Val BCE   Best ep  Total ep    Seconds  Status       Resume ID
 EXT     14  Extension  128   0.00019397567586865248    0.09019980899231435    64  0.767417193  0.519968788        16        21  45120.827  Complete     -
         15  Extension  128   2.7205893316249147e-05     0.1351314233881978    64  0.760768828  0.525399679        10        10  21389.311  Pruned       -
-        16  Extension   64   0.00017234637669372198    0.03882528922287032    64  0.758401717  0.527549201         2         2   2528.333  Running      -
+        16  Extension   64   0.00017234637669372198    0.03882528922287032    64  0.759943077  0.526260565         3         3   3788.581  Running      -
 
 --- PRIOR STUDIES | Original ranking before extension ---
 HiTSKT with Causal Linear Attention | Joint Optuna studies | 2026-12-26 15:26:20 UTC
