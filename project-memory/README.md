@@ -1,5 +1,11 @@
 # HiTSKT capstone project memory
 
+## December research index
+
+Read [current state](CURRENT_STATE.md), [next checkpoint](NEXT_CHECKPOINT.md), [project status](../status.txt) and the [research guide](../reports/research-release/README.md) for the 28 December 2026 snapshot. Research outputs live in [reports](../reports/linear-joint), [comparisons](../model_comparison.txt) and [paper tables](../hyperparameter_tables). Rebuild tables from the repository root with `python -B scripts/research_tables.py`. Older entries preserve the earlier audit scope.
+
+## Historical memory index
+
 This directory is a compact, evidence-backed continuation index for the HiTSKT
 capstone. The Git working tree and experiment artifacts remain the source of
 truth; this memory never substitutes for code, logs, checkpoints, or results.

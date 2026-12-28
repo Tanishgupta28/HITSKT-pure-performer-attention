@@ -1,0 +1,43 @@
+% Requires booktabs, graphicx
+\begin{table*}[tbp]
+\centering\small
+\caption{Joint Optuna search space}
+\label{tab:hitskt-search}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.09}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{ASSIST2012} & \textbf{Junyi} & \textbf{EdNet-KT1} \\
+\midrule
+Embedding dimension & 32, 64, 128, 256 & 32, 64, 128, 256 & 32, 64, 128 \\
+Learning rate & 1e-05 to 0.005 (log) & 1e-05 to 0.005 (log) & 1e-05 to 0.005 (log) \\
+Dropout & 0 to 0.5 (linear) & 0 to 0.5 (linear) & 0 to 0.5 (linear) \\
+Training batch cap & 16, 32, 64, 128 & 16, 32, 64, 128 & 16, 32, 64, 128 \\
+Attention heads & 4 & 2 & 2 \\
+Key / value per head & Both = width / 4 & Both = width / 2 & Both = width / 2 \\
+Feed-forward dimension & 2048 & 1024 & 1024 \\
+Encoder / decoder layers & 1 + 1 + 1 / 1 & 1 + 1 + 1 / 1 & 1 + 1 + 1 / 1 \\
+Prior sessions & 15 & 15 & 15 \\
+Action length & Variable, untruncated & Variable, untruncated & Variable, untruncated \\
+Epoch ceiling / patience & 100 / 5 & 50 / 5 & 40 / 5 \\
+Optimizer & Adam & Adam & Adam \\
+Loss & Masked BCE, mean & Masked BCE, mean & Masked BCE, mean \\
+Training seed & 42 & 42 & 42 \\
+Token budget & 32,768 & 32,768 & 32,768 \\
+\midrule
+Objective & Max. validation AUC & Max. validation AUC & Max. validation AUC \\
+Sampler & TPE, 3 startup, 24 EI & TPE, 3 startup, 24 EI & TPE, 3 startup, 24 EI \\
+Pruner & Median, 1 startup & Median, 1 startup & Median, 1 startup \\
+Warm-up epochs & 12 & 10 & 10 \\
+Imported full runs & 9 & 5 & 3 \\
+Completed / pruned & 18 / 2 & 12 / 8 & 5 / 7 \\
+Pending (active) & 0 (0) & 0 (0) & 8 (1) \\
+Target attempts & 20 & 20 & 20 \\
+Best new validation AUC & 0.7599062 & 0.8010579 & 0.7677086 \\
+Locked validation AUC & 0.7600733 & 0.8010962 & 0.7681770 \\
+Locked test ROC-AUC & 0.7375700 & 0.7981882 & 0.7693649 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize EdNet extension through trial 16 (running). Counts exclude imports and collapse resumptions. Pending includes running and unstarted attempts. Each sampler invocation uses seed 42 plus the existing record count.\end{minipage}
+\end{table*}

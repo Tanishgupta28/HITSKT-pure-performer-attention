@@ -1,5 +1,13 @@
 # Current state
 
+## Research checkpoint · 28 December 2026 UTC
+
+The [status](../status.txt) and [reproduction guide](../reports/research-release/README.md) supersede the historical briefing for optimisation work. The first 50 new attempts closed with 34 complete fits and 16 prunes, alongside 17 imports. The three imported winners have locked test ROC-AUC 0.7375700 (ASSIST2012), 0.7981882 (Junyi) and 0.7693649 (EdNet-KT1). The [tables](../hyperparameter_tables) separate the baseline, new samples and selections. Historical Junyi replay threshold discrepancies remain open.
+
+The second EdNet block is validation-only. Two of ten additional attempts have closed and #16 is running. The official ASSIST2012 model passed preflight and is queued behind EdNet. No official evaluation has been recorded. The research branch is local pending GitHub write access.
+
+## Archived October briefing
+
 Updated: 2026-10-19 UTC
 
 ## Supervisor briefing — latest

@@ -1,4 +1,29 @@
 # HiTSKT: A Hierarchical Transformer Model for Session-awared Knowledge Tracing
+
+## HiTSKT with Causal Linear Attention · 28 December 2026
+
+[Project status](status.txt) · [Reproduction and recovery guide](reports/research-release/README.md) · [Paper tables](hyperparameter_tables/README.md) · [Model comparison](model_comparison.xlsx) · [Optuna ledger](optuna_trials.txt)
+
+The full studies selected configurations by validation ROC-AUC. Each of the three winners came from a previous controlled run or the historical default. The [held-out metrics](reports/linear-joint/final/heldout.csv) use the checkpoints locked on 26 December.
+
+| Dataset | Locked trial | Width | Adam LR | Validation ROC-AUC | Test ROC-AUC | Default test ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| ASSIST2012 | 7 | 256 | 0.001 | 0.7600733 | 0.7375700 | 0.7329927 |
+| Junyi | 2 | 256 | 0.00005 | 0.8010962 | 0.7981882 | 0.7978262 |
+| EdNet-KT1 | 0 | 128 | 0.00008 | 0.7681770 | 0.7693649 | 0.7693648 |
+
+Both default and selected models use [causal linear attention](ktbench/models/hitskt.py). EdNet uses the same weights for both rows. The [official softmax HiTSKT comparison](reports/original-hitskt-assist2012/README.md) passed CPU verification and is queued behind the [validation-only EdNet extension](reports/linear-joint/ednet-extension/report.txt). At this snapshot 12 of 20 EdNet attempts have finished. The official test remains pending.
+
+The [research guide](reports/research-release/README.md) indexes preprocessing, training, search, plots, limitations and the [checkpoint manifest](reports/research-release/checkpoints.csv). Rebuild the five tables from exported evidence with Python 3.12, Matplotlib and XlsxWriter.
+
+```bash
+python -B scripts/research_tables.py
+```
+
+The following historical setup and benchmark notes cover earlier phases. Use the links above for current trial counts and test results.
+
+## Historical project documentation
+
 ## Keywords
 -  Hierarchical Transformer
 -  Session-awared Knowledge Tracing

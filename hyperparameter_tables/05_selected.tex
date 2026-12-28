@@ -1,0 +1,37 @@
+% Requires booktabs, graphicx
+\begin{table*}[tbp]
+\centering\small
+\caption{Configurations locked for test evaluation}
+\label{tab:hitskt-selected}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.09}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{ASSIST2012} & \textbf{Junyi} & \textbf{EdNet-KT1} \\
+\midrule
+Trial and origin & \#7  imported & \#2  imported & \#0  imported \\
+Embedding dimension & 256 & 256 & 128 \\
+Learning rate & 0.001 & 5e-05 & 8e-05 \\
+Dropout & 0.1 & 0.1 & 0.1 \\
+Training batch cap & 64 & 64 & 64 \\
+Attention heads & 4 & 2 & 2 \\
+Key / value per head & 64 / 64 & 128 / 128 & 64 / 64 \\
+Feed-forward dimension & 2048 & 1024 & 1024 \\
+Encoder / decoder layers & 1 + 1 + 1 / 1 & 1 + 1 + 1 / 1 & 1 + 1 + 1 / 1 \\
+Prior sessions & 15 & 15 & 15 \\
+Action length & Variable, untruncated & Variable, untruncated & Variable, untruncated \\
+Epoch ceiling / patience & 100 / 5 & 50 / 5 & 40 / 5 \\
+Optimizer & Adam & Adam & Adam \\
+Loss & Masked BCE, mean & Masked BCE, mean & Masked BCE, mean \\
+Training seed & 42 & 42 & 42 \\
+Token budget & 32,768 & 32,768 & 32,768 \\
+\midrule
+Best / total epochs & 4 / 9 & 19 / 24 & 30 / 35 \\
+Validation ROC-AUC & 0.7600733 & 0.8010962 & 0.7681770 \\
+Validation BCE & 0.5262331 & 0.4888319 & 0.5192792 \\
+Held-out ROC-AUC & 0.7375700 & 0.7981882 & 0.7693649 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize All three winners were imported before sampling. Selection used validation ROC-AUC only. The EdNet extension has no effect on the original test lock.\end{minipage}
+\end{table*}

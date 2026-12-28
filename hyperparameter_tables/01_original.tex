@@ -1,0 +1,37 @@
+% Requires booktabs, graphicx
+\begin{table*}[tbp]
+\centering\small
+\caption{Official HiTSKT architecture}
+\label{tab:hitskt-original}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.09}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{ASSIST2012} & \textbf{Junyi} & \textbf{EdNet-KT1} \\
+\midrule
+Status & Queued & \textemdash{} & \textemdash{} \\
+Attention & Softmax + time weighting & \textemdash{} & \textemdash{} \\
+Embedding dimension & 256 & \textemdash{} & \textemdash{} \\
+Learning rate & 5e-05 & \textemdash{} & \textemdash{} \\
+Dropout & 0.1 & \textemdash{} & \textemdash{} \\
+Batch size & 64 & \textemdash{} & \textemdash{} \\
+Attention heads & 4 & \textemdash{} & \textemdash{} \\
+Key / value per head & 64 / 64 & \textemdash{} & \textemdash{} \\
+Feed-forward dimension & 2048 & \textemdash{} & \textemdash{} \\
+Encoder / decoder layers & 1 + 1 + 1 / 1 & \textemdash{} & \textemdash{} \\
+Prior sessions & 15 + session EOS & \textemdash{} & \textemdash{} \\
+Action slots per session & 63 + EOS & \textemdash{} & \textemdash{} \\
+Epoch ceiling / patience & 100 / 5 & \textemdash{} & \textemdash{} \\
+Optimizer & Adam & \textemdash{} & \textemdash{} \\
+Loss & BCE, batch sum & \textemdash{} & \textemdash{} \\
+Seed & 42 & \textemdash{} & \textemdash{} \\
+Token budget & Fixed windows & \textemdash{} & \textemdash{} \\
+Trainable parameters & 84,030,209 & \textemdash{} & \textemdash{} \\
+\midrule
+Best validation ROC-AUC & Pending & \textemdash{} & \textemdash{} \\
+Held-out ROC-AUC & Pending & \textemdash{} & \textemdash{} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize Only ASSIST2012 uses the official implementation. A dash means no corresponding run. Encoder depths refer to action, session and shifted correctness. Overlapping windows score each target once.\end{minipage}
+\end{table*}

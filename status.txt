@@ -1,0 +1,201 @@
+HiTSKT with Causal Linear Attention | Project status | 28 December 2026 UTC
+
+COMPLETED
+All three session stores passed file and ordered-target checks. ASSIST2012
+default training and independent evaluation reproduced the recorded result.
+The width and learning-rate studies finished 11 new controlled fits. Separate
+short Optuna pilots are excluded from the full study. Seventeen earlier runs
+were imported. The initial 50 new attempts produced 34 complete fits and 16
+prunes in 110.40 recorded epoch hours. Each winner was locked before testing.
+
+Dataset       Locked   Width    Adam LR   Val AUC     Test AUC    Default test
+ASSIST2012        #7     256    0.00100   0.7600733   0.7375700   0.7329927
+Junyi             #2     256    0.00005   0.8010962   0.7981882   0.7978262
+EdNet-KT1         #0     128    0.00008   0.7681770   0.7693649   0.7693648
+
+All three selections use dropout 0.1 and batch cap 64. They came from earlier
+runs. EdNet reuses the default weights. The best new runs and their exact
+parameters are in hyperparameter_tables/04_sampled.* and evidence.json.
+See model_comparison.xlsx and model_comparison.txt for held-out comparisons.
+Trial histories, plots, importance and evaluation locks are in reports/linear-joint/.
+Reproduction commands and checkpoint hashes are in reports/research-release/.
+
+ONGOING AND PENDING AT PUBLICATION
+The second EdNet block is validation-only. The live section below gives the
+latest saved progress. No new held-out score or change to the lock is planned.
+The original softmax HiTSKT ASSIST2012 job passed CPU checks for 3,353,476
+training and 918,746 validation targets. It is queued behind EdNet. No official
+training or test score is available yet. After evaluation, verify the checkpoint,
+coverage and epochs, refresh the comparisons and tables, and publish a follow-up.
+No original runs on Junyi or EdNet are recorded. GitHub publication is blocked
+by missing Git credentials and denied connector write access.
+
+INTERRUPTIONS AND LIMITATIONS
+EdNet #5 was interrupted by stale filesystem locks. #6 resumed from epoch 1
+and completed at epoch 6. Count this as one attempt. The old RUNNING
+record is archived. Width 256 exceeded EdNet GPU memory during preflight.
+Standalone EdNet width 64 and ASSIST2012 LR 0.00001 remained outside the
+controlled-run budget. Historical Junyi replay matched AUC but four threshold
+metrics differed beyond tolerance. The original per-target scores are absent.
+EdNet DKT and four EdNet ablations have no verified full test score. Estimates
+use one seed. Early-epoch importance and full-fit importance answer different
+questions. No significance or attention-only effect is established.
+
+HiTSKT | EdNet-KT1 validation-only extension | 2026-12-28 05:09:11 UTC
+
+In progress | 2/10 additional attempts finished | 12/20 EdNet attempts overall
+Extension outcomes: 1 complete, 1 pruned, 0 OOM. Recorded epoch hours 19.18.
+Remaining additional attempts 8, counting any active attempt once.
+SQLite RUNNING #16 | saved epochs 2 | best validation AUC 0.758401717
+
+VALIDATION ROC-AUC | Completed trials only
+Previously locked selection (unchanged)  #0  AUC 0.768176953  BCE 0.519279229  epoch 30/35
+  width 128, LR 8e-05, dropout 0.1, cap 64
+Best of initial ten  #12  AUC 0.767708592  BCE 0.519780154  epoch 16/21
+  width 128, LR 0.00010086276762296088, dropout 0.0027961511033637917, cap 64
+Best of additional ten  #14  AUC 0.767417193  BCE 0.519968788  epoch 16/21
+  width 128, LR 0.00019397567586865248, dropout 0.09019980899231435, cap 64
+Best joint result over both blocks  #12  AUC 0.767708592  BCE 0.519780154  epoch 16/21
+  width 128, LR 0.00010086276762296088, dropout 0.0027961511033637917, cap 64
+Best including imported references  #0  AUC 0.768176953  BCE 0.519279229  epoch 30/35
+  width 128, LR 8e-05, dropout 0.1, cap 64
+Best extension minus locked #0  -0.000759759. Change versus initial joint best  -0.000291398.
+
+No held-out evaluation was run for this extension. The original selection, test
+metrics and final graphs remain under reports/linear-joint/final/. Any new
+test evaluation requires approval. ASSIST2012 and Junyi are unchanged.
+The existing TPE sampler, seed 42, median pruner, patience 5, 40-epoch ceiling,
+training batch caps and 32,768-token budget are unchanged. Widths 32/64/128,
+log LR 1e-5 to 0.005, dropout 0 to 0.5 and caps 16/32/64/128. Seed for
+each TPE invocation is 42 plus the prior record count, as in the initial study.
+Study /workspace/hitskt-recovery/cla-joint-resumed/ednet_kt1/study.db
+Queue, train and resource logs /workspace/hitskt-recovery/cla-joint-resumed/ednet-extension/
+Extension outputs reports/linear-joint/ednet-extension/
+Free storage 97.95 GiB. Original EdNet checkpoint and evaluation lock preserved.
+
+CONTROLS | Run from the project root
+Monitor    bash scripts/ednet_extension.sh status
+Live logs  tail -F /workspace/hitskt-recovery/cla-joint-resumed/ednet-extension/{queue,train}.log
+Stop       bash scripts/ednet_extension.sh stop
+Resume     bash scripts/ednet_extension.sh resume
+Stop requests a pause at the next saved epoch boundary. Wait for PAUSED in
+queue.log before resuming. A continuation may receive a new Optuna ID with
+the same resume ID. Checkpoints include optimizer, RNG and training history.
+Once 20 attempts finish, no further training is needed.
+
+--- ARCHIVED REPORT | 26 December, before extension ---
+
+HiTSKT with Causal Linear Attention | Final report | 26 December 2026 UTC
+
+All three studies reached their selected stopping points. The 50 new attempts
+produced 34 completed fits and 16 prunes. No jobs are active. All three
+selected checkpoints came from eligible historical runs. No sampled joint
+configuration exceeded its dataset's best imported validation ROC-AUC.
+
+HELD-OUT RESULTS | Fixed threshold 0.5
+Dataset       Trial   ROC-AUC   Accuracy   Precision    Recall        F1       BCE
+ASSIST2012        7  0.737570  0.725432  0.744713  0.901525  0.815650  0.550548
+Junyi             2  0.798188  0.755704  0.787556  0.876950  0.829852  0.497407
+EdNet-KT1         0  0.769365  0.738861  0.763939  0.894614  0.824129  0.518518
+
+CHANGE FROM THE HISTORICAL TEST BASELINE
+Dataset       Historical AUC    AUC change    Accuracy   Precision     Recall         F1        BCE
+ASSIST2012          0.732993     +0.004577   +0.005684   -0.014048  +0.045231  +0.011068  -0.012266
+Junyi               0.797826     +0.000362   +0.000153   +0.002511  -0.004594  -0.000648  -0.000171
+EdNet-KT1           0.769365     +1.80e-8      All six differences below 1e-6, same checkpoint
+
+ASSIST2012 gained recall and F1 at the cost of precision. Junyi had a small
+AUC gain and lower recall and F1. EdNet reproduced the original model within
+the existing tolerance. The AUC gains reflect selection of earlier controlled
+runs. They cannot be attributed to the newly sampled Optuna combinations.
+
+CONFIGURATIONS LOCKED BY VALIDATION ROC-AUC
+Dataset     Trial  Source              Width      Adam LR  Dropout  Cap   Best/total   Val AUC    Val BCE
+ASSIST2012     #7  Imported LR run       256      0.00100     0.10   64       4/9      0.760073   0.526233
+Junyi          #2  Imported width run    256      0.00005     0.10   64      19/24     0.801096   0.488832
+EdNet-KT1      #0  Original baseline     128      0.00008     0.10   64      30/35     0.768177   0.519279
+
+BEST NEW COMPLETED JOINT TRIALS
+Dataset     Trial  Width         Adam LR     Dropout   Cap   Best/total   Val AUC    Val BCE
+ASSIST2012    #27    128   0.00098173103    0.265733    32       5/10     0.759906   0.531061
+Junyi         #21    128   0.00009223896    0.195031   128      23/28     0.801058   0.488712
+EdNet-KT1     #12    128   0.00010086277    0.002796    64      16/21     0.767709   0.519780
+
+Validation baselines in dataset order were 0.756207, 0.800851 and 0.768177.
+The selected changes were +0.003866, +0.000245 and zero. Settings above are
+rounded. See optuna_trials.txt and the JSON locks for full precision.
+
+SEARCH AND COMPUTE
+Dataset       Imports   Complete   Pruned   Failed   Active   Finished/target   Epoch hours
+ASSIST2012          9         18        2        0        0         20/20            12.63
+Junyi               5         12        8        0        0         20/20            39.64
+EdNet-KT1           3          4        6        0        0         10/10            58.13
+
+The first ten attempts per dataset included prunes. A second block of ten
+was warranted when the best completed AUC in attempts 6–10 exceeded both
+the best of attempts 1–5 and the historical baseline. Only ASSIST2012 and
+Junyi met that rule. The second block raised their best new results from
+0.758735 and 0.801035 to 0.759906 and 0.801058 respectively. Both remained
+below the imported leaders. The extra block took about 22.95 epoch hours.
+EdNet cost 58.13 hours for ten attempts and did not beat its baseline.
+Given these costs and gains the search ended at 20, 20 and 10 attempts.
+
+The H100 MIG partition ran jobs sequentially. Recorded training and validation
+time across the original and resumed joint runs was 110.40 hours for 639
+epochs, excluding imports, pilots, I/O and unsaved partial work. Peak allocated
+GPU memory was 9.37, 16.48 and 11.54 GiB respectively. About 98.58 GiB of
+shared storage remained at completion. The continuation used about 7.8 GiB.
+
+RECOVERY AND EVALUATION CHECKS
+On 23 December the original shared filesystem locks remained held with no
+local worker and no recent progress. The continuation used isolated copies
+of the SQLite studies and EdNet #5. All three original study database hashes
+still match the snapshot. The old EdNet database remains at its original
+RUNNING entry. Use the continuation below for current results.
+
+The runner restored #5 from epoch 1 of last.pt, including model, Adam, Python,
+NumPy, CPU and CUDA RNG states, early stopping and epoch history. Optuna
+closed the interrupted record as FAIL and resumed it under #6 with resume_id 5.
+It stopped after six epochs, best AUC 0.751863 at epoch 1. Trials #7–13
+finished the remaining seven attempts. The 68 SQLite records comprise 17
+imports, 50 distinct new attempts and the interrupted predecessor. Time and
+attempt totals count the resumed run once. The earlier pilot remains separate.
+
+Training used seed 42, TPE, median pruning, patience five and the original
+architecture, session splits and masked BCE. Cap limits training examples
+under a 32,768-token budget. Evaluation cap stayed 64. EdNet width 256 stayed
+excluded after the prior single-history OOM. The tuning loop used only train
+and validation. All three winner files were locked with checkpoint SHA-256
+before the first held-out evaluation on 26 December. Store hashes, ordered
+split IDs, target coverage and labels passed verification. Test target counts
+were 901,241, 2,456,402 and 13,429,870. Evaluation took about 427 seconds
+in total, excluding verification. All six test metrics are in heldout.csv.
+
+IMPORTANCE AND LIMITS
+Exploratory fANOVA on new completed runs attributed the largest shares to
+dropout (45.6%) and LR (43.8%) on ASSIST2012 and LR (61.6%) on Junyi.
+EdNet had only four completed fits, below the ten-fit reporting threshold.
+A separate analysis uses epoch 6, the last common epoch across all 50 new
+attempts, including subsequent prunes. Its EdNet dropout share was 69.5%.
+This describes early validation performance only. Small adaptive samples and
+one seed limit interpretation. No global optimum or significance is claimed.
+
+Junyi's historical replay matched AUC within 4.74e-9 while accuracy, precision,
+recall and F1 exceeded the 1e-6 discrepancy tolerance. The replay gave 11 more
+correct predictions overall. Missing original per-target scores prevent an
+exact diagnosis. See reports/linear-width/junyi-discrepancy.md.
+
+OUTPUTS AND REMAINING WORK
+No scheduled training or test evaluation remains. The two evidence limits
+above remain open. No standalone sweeps, retention or multi-seed studies ran.
+The original studies, checkpoints, old reports and pilot results are retained.
+
+Final directory    reports/linear-joint/final/
+Combined results   results.csv and results.json, including historical changes
+Trial details      optuna_trials.txt, trials.*, epochs.*, best.* and dataset tables
+Locked evidence    <dataset>-locked.json and <dataset>-heldout.json
+PNG and PDF plots  history, parallel, interactions, comparison, best, heldout,
+                   importance and importance-early
+Current studies    /workspace/hitskt-recovery/cla-joint-resumed/<dataset>/study.db
+Recovery evidence  /workspace/hitskt-recovery/cla-joint-resumed/supervisor.log
+Original snapshot  /workspace/hitskt-recovery/joint-before-resume-20261223/

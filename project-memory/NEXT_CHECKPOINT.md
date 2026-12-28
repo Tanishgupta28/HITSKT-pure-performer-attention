@@ -1,5 +1,14 @@
 # Next checkpoint
 
+## Research follow-up · 28 December 2026 UTC
+
+1. Check [status](../status.txt), the [extension](../reports/linear-joint/ednet-extension) and the official queue log. Preserve both workers. The old EdNet #5 record was continued under #6. Count it once. Do not repeat the original joint queue or change the test lock.
+2. After all ten additional attempts finish, verify the exported counts and plots. The separate queue starts official ASSIST2012 after acquiring both locks.
+3. Once final_results.json exists, follow the [publication checks](../reports/research-release/README.md#recovery-and-publication). Refresh the workbook, five tables, checkpoint hashes, README and status. Confirm 901,241 test targets and the selected checkpoint digest.
+4. Confirm write access before publishing the local commits and follow-up to research/optuna-optimization. Review only aggregate exports. Keep private records, database files, live weights and machine-specific temporary files outside Git.
+
+## Archived October handoff
+
 Updated19 October2026 UTC — supervisor delivery verified.
 
 Read [SUPERVISOR_STATE.md](SUPERVISOR_STATE.md),

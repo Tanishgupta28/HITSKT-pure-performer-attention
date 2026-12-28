@@ -1,0 +1,37 @@
+% Requires booktabs, graphicx
+\begin{table*}[tbp]
+\centering\small
+\caption{Best newly sampled configurations}
+\label{tab:hitskt-sampled}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.09}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Parameter} & \textbf{ASSIST2012} & \textbf{Junyi} & \textbf{EdNet-KT1} \\
+\midrule
+Trial and origin & \#27  sampled & \#21  sampled & \#12  sampled \\
+Embedding dimension & 128 & 128 & 128 \\
+Learning rate & 0.000981731028 & 9.22389582e-05 & 0.0001008627676 \\
+Dropout & 0.2657330475 & 0.1950305382 & 0.002796151103 \\
+Training batch cap & 32 & 128 & 64 \\
+Attention heads & 4 & 2 & 2 \\
+Key / value per head & 32 / 32 & 64 / 64 & 64 / 64 \\
+Feed-forward dimension & 2048 & 1024 & 1024 \\
+Encoder / decoder layers & 1 + 1 + 1 / 1 & 1 + 1 + 1 / 1 & 1 + 1 + 1 / 1 \\
+Prior sessions & 15 & 15 & 15 \\
+Action length & Variable, untruncated & Variable, untruncated & Variable, untruncated \\
+Epoch ceiling / patience & 100 / 5 & 50 / 5 & 40 / 5 \\
+Optimizer & Adam & Adam & Adam \\
+Loss & Masked BCE, mean & Masked BCE, mean & Masked BCE, mean \\
+Training seed & 42 & 42 & 42 \\
+Token budget & 32,768 & 32,768 & 32,768 \\
+\midrule
+Best / total epochs & 5 / 10 & 23 / 28 & 16 / 21 \\
+Validation ROC-AUC & 0.7599062 & 0.8010579 & 0.7677086 \\
+Validation BCE & 0.5310613 & 0.4887118 & 0.5197802 \\
+Held-out ROC-AUC & Not evaluated & Not evaluated & Not evaluated \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{\linewidth}\footnotesize EdNet extension through trial 16 (running). Only completed new trials qualify. No additional test evaluation was run for these candidates. Exact decimals are in the companion JSON.\end{minipage}
+\end{table*}
