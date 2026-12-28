@@ -1,6 +1,6 @@
 """Produce comparison artifacts from saved data only. Run from the project root."""
 
-import csv, json, sys, io, hashlib, zipfile
+import csv, json, sys, shutil, hashlib, zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import matplotlib

@@ -79,3 +79,9 @@ nice -n 15 python -B scripts/checkpoint_manifest.py
 ```
 
 Review the final reports and update the dated summaries before the follow-up commit on `research/optuna-optimization`. Exclude private sources, per-student records, stores, environment files, temporary listings, SQLite databases and weights. The manifest lists the stable regular checkpoint files in the recovery root at export time with paths, byte sizes and SHA-256. It omits symlink aliases and active writes. Tracked historical weights remain in the base commit. The lock files carry the selected checkpoint hashes, including the tracked EdNet default.
+
+## Local follow-up
+
+The one-time [publication script](../../scripts/research_followup.py) watches the two existing queue completion markers on the recovery host. It runs no training commands. It checks the branch, expected commit, origin, staging area, counts, checkpoint lock and test coverage before publishing only the listed reports. It makes one ordinary Git push attempt to the research branch. The local commit is retained if authentication fails. Check `/workspace/hitskt-recovery/original-assist2012/publication.log` before any manual follow-up. This local process requires the workspace to remain available and the branch to stay at the reviewed commit. It does not survive a host restart.
+
+To check the markers without changing anything, run `python -B scripts/research_followup.py`. The steps above document manual recovery if the watcher stops. A changed branch, unexpected edits or a failed verification require review. Do not start a second watcher while one is running.

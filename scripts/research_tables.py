@@ -57,8 +57,13 @@ def snapshot(live):
                 assert len(data) == len(rows)
                 for (tid, n, state, val), r in zip(data, rows):
                     assert r["trial"] == n
-                    assert r["status"] == state or (
-                        state == "FAIL" and r["status"] == "INTERRUPTED"
+                    assert (
+                        r["status"] == state
+                        or (
+                            state == "FAIL"
+                            and r["status"] in {"INTERRUPTED", "OOM", "FAILED"}
+                        )
+                        or (state == "PRUNED" and r["status"] == "DUPLICATE")
                     )
                     if state == "COMPLETE":
                         assert r["objective"] == val == r["best_validation_auc"]
@@ -109,6 +114,7 @@ def snapshot(live):
             complete=len(complete),
             pruned=sum(x["status"] == "PRUNED" for x in attempts),
             active=sum(x["status"] == "RUNNING" for x in attempts),
+            oom=sum(x["status"] == "OOM" for x in attempts),
             target=20,
         )
     return list(output.values())
@@ -260,7 +266,9 @@ def tables(live):
                 val["Warm-up epochs"] = r["plan"]["pruning_warmup"]
                 val["Imported full runs"] = r["imports"]
                 val["Completed / pruned"] = f"{r['complete']} / {r['pruned']}"
-                pending = r["target"] - r["complete"] - r["pruned"]
+                if any(item["oom"] for item in rec):
+                    val["Out of memory"] = r["oom"]
+                pending = r["target"] - r["complete"] - r["pruned"] - r["oom"]
                 val["Pending (active)"] = f"{pending} ({r['active']})"
                 val["Target attempts"] = r["target"]
                 val["Best new validation AUC"] = f"{r['best']['objective']:.7f}"
